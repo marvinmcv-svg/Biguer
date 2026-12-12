@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="es-BO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>BIGUER · No vendemos hamburguesas, hacemos BIGUERS · Santa Cruz</title>
+  <meta name="description" content="Smash burgers en Santa Cruz de la Sierra. Cheese Bacon, Tommy, Crispy, Suiza y más desde Bs 39. Combo con papas y bebida por Bs 20 más. Santos Dumont y San Aurelio, martes a domingo desde las 18:00.">
+  <meta name="theme-color" content="#F79837">
+  <link rel="canonical" href="https://biguer.vercel.app/">
+  <meta property="og:type" content="restaurant">
+  <meta property="og:site_name" content="BIGUER">
+  <meta property="og:title" content="BIGUER · The Biguer Way™">
+  <meta property="og:description" content="No vendemos hamburguesas, hacemos BIGUERS. Smash burgers en Santa Cruz de la Sierra.">
+  <meta property="og:image" content="https://biguer.vercel.app/assets/brand/biguer-logo-share.jpg">
+  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="1200">
+  <meta property="og:locale" content="es_BO">
+  <meta property="og:url" content="https://biguer.vercel.app/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="BIGUER · The Biguer Way™">
+  <meta name="twitter:image" content="https://biguer.vercel.app/assets/brand/biguer-logo-share.jpg">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="/assets/img/cheese-bacon.webp" fetchpriority="high">
+  <link rel="stylesheet" href="/css/styles.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Restaurant","name":"BIGUER","slogan":"No vendemos hamburguesas, hacemos BIGUERS",
+   "servesCuisine":["Hamburguesas","Smash burgers"],"priceRange":"Bs 12 – Bs 72","url":"https://biguer.vercel.app/",
+   "image":"https://biguer.vercel.app/assets/brand/biguer-logo-share.jpg",
+   "address":{"@type":"PostalAddress","addressLocality":"Santa Cruz de la Sierra","addressCountry":"BO"},
+   "sameAs":["https://www.instagram.com/biguer.scz/","https://linktr.ee/bigdogburger.scz"],
+   "department":[
+     {"@type":"Restaurant","name":"BIGUER Santos Dumont","telephone":"+59175345585","address":{"@type":"PostalAddress","streetAddress":"Av. Santos Dumont entre 5to y 6to anillo, B/El Deber calle 3","addressLocality":"Santa Cruz de la Sierra","addressCountry":"BO"}},
+     {"@type":"Restaurant","name":"BIGUER San Aurelio","telephone":"+59176995889","address":{"@type":"PostalAddress","streetAddress":"Av. San Aurelio entre 2do y 3er anillo","addressLocality":"Santa Cruz de la Sierra","addressCountry":"BO"}}
+   ],
+   "openingHours":["Tu-Th 18:00-22:30","Fr-Su 18:00-22:45"]}
+  </script>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+
+<!-- ============ TICKER ============ -->
+<div class="ticker" aria-label="Novedades">
+  <div class="ticker__track" id="ticker"></div>
+</div>
+
+<!-- ============ HEADER ============ -->
+<header class="hdr" id="hdr">
+  <div class="hdr__row wrap">
+    <button class="hdr__burger" id="navOpen" aria-label="Abrir menú" aria-expanded="false" aria-controls="mnav">
+      <span class="ico-burger" aria-hidden="true"><i></i><i></i><i></i></span><small>Menú</small>
+    </button>
+    <a href="#top" class="brand" aria-label="BIGUER, inicio">
+      <img src="/assets/img/logo.png" width="44" height="44" alt="">
+      <span class="wordmark" aria-hidden="true"></span>
+    </a>
+    <nav class="pill" id="pill" aria-label="Principal">
+      <a href="#biguers">Biguers</a><a href="#combo">Combo</a><a href="#extras">Extras</a>
+      <a href="#pedido">Pedir</a><a href="#sucursales">Sucursales</a><a href="#historia">Historia</a>
+      <button type="button" class="pill__ai" data-open-chat>BigIA <span aria-hidden="true">✦</span></button>
+    </nav>
+    <div class="hdr__right">
+      <a href="#sucursales" class="openstat" id="openStat"><i class="dot"></i><span>—</span></a>
+      <a href="#pedido" class="btn btn--sm btn--startorder" data-funnel-start>Pedí ya</a>
+      <button class="iconbtn iconbtn--help" type="button" data-open-chat aria-label="Ayuda: abrir BigIA">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><small>Ayuda</small>
+      </button>
+      <button class="iconbtn" type="button" id="cartOpen" aria-label="Ver tu pedido">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        <b class="badge" id="cartCount" hidden>0</b><small>Pedido</small>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mnav" id="mnav" hidden>
+  <nav aria-label="Menú móvil">
+    <a href="#biguers">Biguers</a><a href="#combo">Combo</a><a href="#extras">Extras</a><a href="#pedido">Pedir</a>
+    <a href="#sucursales">Sucursales</a><a href="#historia">Historia</a><button type="button" data-open-chat>BigIA ✦</button>
+  </nav>
+</div>
+
+<main id="main">
+<!-- ============ HERO: BIGUER SWITCHER ============ -->
+<section class="hero" id="top" aria-roledescription="carousel" aria-label="Biguers destacadas">
+  <h1 class="sr-only">BIGUER · smash burgers en Santa Cruz de la Sierra</h1>
+  <div class="hero__slides" id="slides">
+
+    <article class="slide slide--orange is-active" data-tone="dark" aria-roledescription="slide" aria-label="1 de 5: Cheese Bacon">
+      <div class="slide__bg"><span class="slide__giant" aria-hidden="true"></span></div>
+      <div class="wrap slide__in">
+        <div class="slide__copy">
+          <span class="kicker">250 el primer día en la San Aurelio</span>
+          <h2 class="slide__title">Cheese<br><em>Bacon</em></h2>
+          <div class="lockup"><span class="lockup__cur">Bs</span><span class="lockup__n">42</span>
+            <p class="lockup__d">Doble tocino ahumado, cheddar y queso crema. Doble por Bs 52.</p></div>
+          <div class="slide__cta"><button class="btn btn--cream btn--lg" data-add="cheese-bacon-s">Agregar al pedido</button><a href="#biguers" class="btn btn--ghost btn--lg">Ver Biguers</a></div>
+        </div>
+        <div class="slide__media">
+          <img src="/assets/img/cheese-bacon.webp" width="982" height="724" alt="Biguer Cheese Bacon: doble tocino, cheddar y pan brioche" fetchpriority="high">
+          <div class="sticker" aria-hidden="true">
+            <svg viewBox="0 0 200 200"><defs><path id="circ" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
+              <text><textPath href="#circ">6 AÑOS HACIENDO BIGUERS · THE BIGUER WAY · </textPath></text></svg>
+            <b>6</b>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide slide--cream" data-tone="light" aria-roledescription="slide" aria-label="2 de 5: Convertí tu Biguer en combo" inert>
+      <div class="slide__bg"><span class="slide__giant" aria-hidden="true"></span></div>
+      <div class="wrap slide__in">
+        <div class="slide__copy">
+          <span class="kicker">Cualquier Biguer</span>
+          <h2 class="slide__title">Hacela<br><em>combo</em></h2>
+          <div class="lockup"><span class="lockup__cur">+Bs</span><span class="lockup__n">20</span>
+            <p class="lockup__d">Sumale papas fritas y bebida a tu Biguer favorita.</p></div>
+          <div class="slide__cta"><button class="btn btn--primary btn--lg" data-add="tommy-s-combo">Combo Tommy · Bs 62</button><a href="#biguers" class="btn btn--outline btn--lg">Elegí tu Biguer</a></div>
+        </div>
+        <div class="slide__media slide__media--combo">
+          <img class="m-burger" src="/assets/img/tommy.webp" width="1000" height="798" alt="Biguer Tommy" loading="lazy">
+          <img class="m-fries" src="/assets/img/papas.webp" width="435" height="309" alt="Papas fritas" loading="lazy">
+        </div>
+      </div>
+    </article>
+
+    <article class="slide slide--char" data-tone="dark" aria-roledescription="slide" aria-label="3 de 5: Crispy" inert>
+      <div class="slide__bg"><span class="slide__giant" aria-hidden="true"></span></div>
+      <div class="wrap slide__in">
+        <div class="slide__copy">
+          <span class="kicker">Big Biguers, big bites</span>
+          <h2 class="slide__title">Crispy<br><em>BBQ</em></h2>
+          <div class="lockup"><span class="lockup__cur">Bs</span><span class="lockup__n">42</span>
+            <p class="lockup__d">Cebolla crispy, cheddar y salsa BBQ. Doble por Bs 52.</p></div>
+          <div class="slide__cta"><button class="btn btn--accent btn--lg" data-add="crispy-s">Agregar al pedido</button><a href="#biguers" class="btn btn--ghost btn--lg">Ver Biguers</a></div>
+        </div>
+        <div class="slide__media"><img src="/assets/img/crispy.webp" width="1000" height="746" alt="Biguer Crispy con cebolla crispy y salsa BBQ" loading="lazy">
+          <span class="blob" aria-hidden="true">¡Crunch!</span></div>
+      </div>
+    </article>
+
+    <article class="slide slide--orange slide--branch" data-tone="dark" aria-roledescription="slide" aria-label="4 de 5: Nueva sucursal San Aurelio" inert>
+      <div class="slide__bg"><span class="slide__giant" aria-hidden="true"></span></div>
+      <div class="wrap slide__in">
+        <div class="slide__copy">
+          <span class="kicker">Un sueño cumplido</span>
+          <h2 class="slide__title">Nueva casa<br><em>San Aurelio</em></h2>
+          <p class="slide__lede">Av. San Aurelio entre 2do y 3er anillo. Martes a domingo desde las 18:00.</p>
+          <div class="slide__cta"><a href="#sucursales" class="btn btn--cream btn--lg">Cómo llegar</a><a href="https://wa.me/59176995889?text=%C2%A1Hola%20BIGUER!%20Quiero%20hacer%20un%20pedido" class="btn btn--ghost btn--lg" target="_blank" rel="noopener">WhatsApp San Aurelio</a></div>
+        </div>
+        <div class="slide__media slide__media--pin">
+          <img src="/assets/img/big-pina.webp" width="1000" height="739" alt="Biguer Big Piña" loading="lazy">
+          <span class="pin" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22s7-7.2 7-12.5A7 7 0 0 0 5 9.5C5 14.8 12 22 12 22z" fill="currentColor"/><circle cx="12" cy="9.5" r="2.6" fill="#F79837"/></svg>2 casas</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide slide--cream" data-tone="light" aria-roledescription="slide" aria-label="5 de 5: Suiza" inert>
+      <div class="slide__bg"><span class="slide__giant" aria-hidden="true"></span></div>
+      <div class="wrap slide__in">
+        <div class="slide__copy">
+          <span class="kicker">The Biguer of your dreams</span>
+          <h2 class="slide__title">La<br><em>Suiza</em></h2>
+          <div class="lockup"><span class="lockup__cur">Bs</span><span class="lockup__n">42</span>
+            <p class="lockup__d">Mozzarella, champiñones y cebollas salteados con crema de yogurt.</p></div>
+          <div class="slide__cta"><button class="btn btn--primary btn--lg" data-add="suiza-s">Agregar al pedido</button><a href="#biguers" class="btn btn--outline btn--lg">Ver Biguers</a></div>
+        </div>
+        <div class="slide__media"><img src="/assets/img/suiza.webp" width="1000" height="702" alt="Biguer Suiza con champiñones y mozzarella" loading="lazy"></div>
+      </div>
+    </article>
+  </div>
+
+  <div class="hero__ctrl wrap">
+    <div class="dots" role="tablist" aria-label="Elegir banner" id="dots"></div>
+    <div class="hero__arrows">
+      <button class="arrow" id="prevSlide" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+      <button class="arrow" id="nextSlide" aria-label="Siguiente"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+    </div>
+    <p class="terms">Precios del menú vigente · en sucursal o WhatsApp</p>
+  </div>
+
+  <aside class="qr" id="qrCard" hidden>
+    <button class="qr__x" aria-label="Cerrar QR">✕</button>
+    <img src="/assets/brand/qr-whatsapp.svg" width="96" height="96" alt="QR para pedir por WhatsApp">
+    <b>¡Pedí por WhatsApp!</b>
+  </aside>
+
+  <div class="drip" aria-hidden="true"></div>
+
+  <!-- ORDER BOX -->
+  <form class="orderbox" id="orderbox" aria-label="¿Dónde querés tu pedido?">
+    <h2 class="orderbox__t">¿Dónde querés tu Biguer?</h2>
+    <div class="seg" role="radiogroup" aria-label="Tipo de pedido" id="obSeg"></div>
+    <div class="orderbox__row">
+      <label class="sr-only" for="obBranch">Sucursal</label>
+      <select id="obBranch"></select>
+      <button class="btn btn--dark" type="submit">Empezar →</button>
+    </div>
+    <p class="orderbox__st" id="obStatus"><i class="dot"></i><span></span></p>
+  </form>
+</section>
+
+<!-- ============ MANIFESTO ============ -->
+<section class="manifesto" aria-labelledby="mf-t">
+  <div class="wrap">
+    <p class="eyebrow">The Biguer Way™</p>
+    <h2 class="manifesto__t" id="mf-t"><span data-words>No vendemos hamburguesas, hacemos</span> <em class="wm-inline">BIGUERS</em></h2>
+    <ul class="stats" id="stats"></ul>
+  </div>
+  <img class="manifesto__sticker" src="/assets/img/sticker-burger-sm.webp" width="345" height="356" alt="" loading="lazy" aria-hidden="true">
+</section>
+
+<!-- ============ MENU: BIGUERS ============ -->
+<section class="menu" id="biguers" aria-labelledby="mn-t">
+  <div class="wrap">
+    <div class="menu__head">
+      <h2 class="mega" id="mn-t">Las Biguers<sup id="mnCount">8</sup></h2>
+      <div class="menu__side">
+        <p class="sub">Todas con carne smasheada y pan artesanal brioche. Elegí <b>Simple</b> o <b>Doble</b>, y hacela <b>combo por Bs 20</b>.</p>
+        <div class="seg seg--size" role="radiogroup" aria-label="Tamaño" id="sizeSeg">
+          <button type="button" role="radio" aria-checked="true" data-size="s">Simple</button>
+          <button type="button" role="radio" aria-checked="false" data-size="d">Doble</button>
+        </div>
+      </div>
+    </div>
+    <div class="grid" id="menuGrid"></div>
+  </div>
+</section>
+
+<!-- ============ COMBO BAND ============ -->
+<section class="comboband" id="combo" aria-labelledby="cb-t">
+  <div class="marquee" aria-hidden="true"><div class="marquee__t">COMBO · PAPAS + BEBIDA · COMBO · PAPAS + BEBIDA · COMBO · PAPAS + BEBIDA · COMBO · PAPAS + BEBIDA ·&nbsp;</div></div>
+  <div class="wrap comboband__in">
+    <div class="comboband__art reveal">
+      <img class="cb-b" src="/assets/img/fried-onion.webp" width="1000" height="622" alt="Biguer Fried Onion" loading="lazy">
+      <img class="cb-f" src="/assets/img/papas.webp" width="435" height="309" alt="Papas fritas" loading="lazy">
+      <span class="cb-plus" aria-hidden="true">+</span>
+    </div>
+    <div class="comboband__copy reveal">
+      <p class="eyebrow">Convertí tu Biguer en combo</p>
+      <h2 class="display" id="cb-t">Papas + bebida <span class="hl">por Bs 20</span></h2>
+      <p class="sub">Funciona con cualquier Biguer, Simple o Doble. Elegís tu bebida: Coca Cola, Sprite, Fanta, Guaraná, Aquarius o agua.</p>
+      <div class="lockup lockup--xl"><span class="lockup__cur">+Bs</span><span class="lockup__n">20</span></div>
+      <a href="#biguers" class="btn btn--dark btn--lg">Elegí tu Biguer →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXTRAS / SIDES / DRINKS ============ -->
+<section class="extras" id="extras" aria-labelledby="ex-t">
+  <div class="wrap">
+    <div class="sechead"><p class="eyebrow">Para acompañar</p><h2 class="display" id="ex-t">Papas, bebidas <span class="hl">y extras</span></h2></div>
+    <div class="extras__grid">
+      <article class="xcard xcard--fries reveal">
+        <img src="/assets/img/papas.webp" width="435" height="309" alt="Papas fritas en cono" loading="lazy">
+        <div><h3>Papas fritas</h3><p>Porción de nuestras deliciosas papas fritas.</p>
+          <div class="xcard__f"><b class="price">Bs 12</b><button class="plus" data-add="papas" aria-label="Agregar papas fritas">+</button></div></div>
+      </article>
+      <article class="xcard reveal"><h3>Bebidas <small>Bs 12</small></h3><div class="chips" id="drinkChips"></div></article>
+      <article class="xcard reveal"><h3>Extras</h3><p class="mini">Sumale lo que quieras a tu Biguer.</p><div class="chips" id="extraChips"></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FUNNEL ============ -->
+<section class="funnel" id="pedido" aria-labelledby="fn-t">
+  <div class="wrap funnel__in">
+    <div class="funnel__form">
+      <p class="eyebrow">Por WhatsApp</p>
+      <h2 class="display" id="fn-t">Pedí en <span class="hl">4 pasos</span></h2>
+      <ol class="steps" id="steps" aria-label="Pasos"></ol>
+      <form id="funnel" novalidate>
+        <fieldset class="step is-on" data-step="1">
+          <legend>1 · ¿Qué necesitás?</legend>
+          <div class="opts" id="intentOpts"></div>
+        </fieldset>
+        <fieldset class="step" data-step="2">
+          <legend>2 · Tu pedido</legend>
+          <div id="step2"></div>
+        </fieldset>
+        <fieldset class="step" data-step="3">
+          <legend>3 · Tus datos</legend>
+          <div class="field"><label for="fName">Nombre</label><input id="fName" autocomplete="given-name" required maxlength="60"></div>
+          <div class="field"><label for="fPhone">WhatsApp <small>(8 dígitos, para seguir tu pedido)</small></label>
+            <div class="phone"><span>+591</span><input id="fPhone" inputmode="numeric" autocomplete="tel-national" maxlength="8" required pattern="[67][0-9]{7}"></div></div>
+          <div class="field"><label for="fBranch">Sucursal</label><select id="fBranch" required></select></div>
+          <div class="field" id="addrField" hidden><label for="fAddr">Dirección y referencia</label><input id="fAddr" maxlength="160"></div>
+          <div class="field"><span class="lbl">¿Para cuándo?</span><div class="chips" id="whenChips"></div>
+            <input id="fWhen" type="time" hidden aria-label="Hora programada"></div>
+          <div class="field"><label for="fNote">Nota <small>(opcional)</small></label><input id="fNote" maxlength="200" placeholder="Sin pepinillo, bebida Coca Cola…"></div>
+        </fieldset>
+        <fieldset class="step" data-step="4">
+          <legend>4 · Revisá y enviá</legend>
+          <div id="review"></div>
+        </fieldset>
+        <p class="fmsg" id="fMsg" role="status" aria-live="polite"></p>
+        <div class="funnel__nav">
+          <button type="button" class="btn btn--ghost" id="fBack" hidden>← Atrás</button>
+          <button type="button" class="btn btn--accent btn--lg" id="fNext">Siguiente →</button>
+        </div>
+      </form>
+    </div>
+    <div class="phonemock" aria-hidden="true">
+      <div class="phonemock__scr">
+        <div class="phonemock__top"><img src="/assets/img/logo.png" width="34" height="34" alt=""><div><b id="pmTo">BIGUER</b><small>en línea</small></div></div>
+        <div class="phonemock__chat"><div class="bub bub--in">¡Hola! Bienvenido a BIGUER 🍔🧡</div><div class="bub bub--out" id="pmMsg">¡Hola BIGUER! Quiero hacer un pedido</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BRANCHES ============ -->
+<section class="branches" id="sucursales" aria-labelledby="br-t">
+  <div class="wrap">
+    <div class="sechead sechead--row"><div><p class="eyebrow">Nuestras casas</p><h2 class="display" id="br-t">Dos casas, <span class="hl">una forma</span></h2></div>
+      <p class="clock" id="clock"><i class="dot"></i><span></span></p></div>
+    <div class="branches__grid" id="branchGrid"></div>
+    <p class="band">🍔 Pedí por WhatsApp a tu sucursal y pasá a recoger. Martes a domingo desde las 18:00 · lunes cerrado.</p>
+  </div>
+</section>
+
+<!-- ============ STORY ============ -->
+<section class="story" id="historia" aria-labelledby="st-t">
+  <div class="wrap story__in">
+    <figure class="story__media reveal"><img src="/assets/img/biguer-foto.webp" width="1000" height="1414" alt="Una Biguer doble con lechuga, tomate y queso" loading="lazy"></figure>
+    <div class="story__copy reveal">
+      <p class="eyebrow" id="stEye"></p>
+      <h2 class="display" id="st-t"></h2>
+      <div id="stBody"></div>
+      <ol class="timeline" id="stLine"></ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INSTAGRAM ============ -->
+<section class="ig" aria-labelledby="ig-t">
+  <div class="wrap">
+    <div class="sechead sechead--row"><h2 class="display" id="ig-t">Seguinos <span class="hl">@biguer.scz</span></h2>
+      <a class="btn btn--primary" href="https://www.instagram.com/biguer.scz/" target="_blank" rel="noopener">Seguinos en Instagram ↗</a></div>
+    <div class="ig__grid" id="igGrid"></div>
+  </div>
+</section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="ftr" id="ftr">
+  <div class="ftr__band">
+    <div class="wrap">
+      <p class="ftr__bye">¡Nos vemos en BIGUER!</p>
+      <button class="btn btn--primary" data-open-chat>Ayuda ›</button>
+      <div class="ftr__groups" id="ftrGroups">
+        <details><summary>Biguers</summary><ul><li><a href="#biguers">Menú completo</a></li><li><a href="#combo">Combo +Bs 20</a></li><li><a href="#extras">Papas y extras</a></li><li><a href="https://drive.google.com/file/d/1UivHdHFrxjOKnirvgoJv0m_BfzzZpmlD/view" target="_blank" rel="noopener">Menú en PDF ↗</a></li></ul></details>
+        <details><summary>Pedidos</summary><ul><li><a href="#pedido">Pedí por WhatsApp</a></li><li><button type="button" data-open-chat>Pedí con BigIA</button></li><li><a href="/seguimiento/">Seguí tu Biguer</a></li></ul></details>
+        <details><summary>Sucursales</summary><ul><li><a href="#sucursales">Santos Dumont</a></li><li><a href="#sucursales">San Aurelio</a></li></ul></details>
+        <details><summary>BIGUER</summary><ul><li><a href="#historia">Nuestra historia</a></li><li><a href="https://www.instagram.com/biguer.scz/" target="_blank" rel="noopener">Instagram ↗</a></li><li><a href="https://linktr.ee/bigdogburger.scz" target="_blank" rel="noopener">Linktree ↗</a></li></ul></details>
+      </div>
+      <p class="ftr__fine">Martes a domingo desde las 18:00 · Santa Cruz de la Sierra · © <span id="yr">2026</span> BIGUER · The Biguer Way™</p>
+    </div>
+    <div class="ftr__giant" aria-hidden="true"></div>
+  </div>
+  <div class="ftr__bar">
+    <a href="https://wa.me/59175345585" class="ftr__call">Bolivia · WhatsApp +591 7534 5585</a>
+    <a href="#top" class="brand brand--ftr" aria-label="BIGUER"><img src="/assets/img/logo.png" width="40" height="40" alt=""><span class="wordmark" aria-hidden="true"></span></a>
+    <div class="ftr__soc">
+      <a href="https://www.instagram.com/biguer.scz/" aria-label="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg></a>
+      <a href="https://wa.me/59175345585" aria-label="WhatsApp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 19z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></a>
+      <a href="tel:+59175345585" aria-label="Llamar"><svg viewBox="0 0 24 24"><path d="M6 3h3l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 4 5a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></a>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ CART DRAWER ============ -->
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dr-t" hidden>
+  <header class="drawer__h"><h2 id="dr-t">Tu pedido</h2><button class="x" id="cartClose" aria-label="Cerrar">✕</button></header>
+  <div class="drawer__body" id="cartBody"></div>
+  <footer class="drawer__f"><div class="drawer__tot"><span>Total</span><b id="cartTotal">Bs 0</b></div>
+    <button class="btn btn--primary btn--block btn--lg" id="cartGo">Continuar pedido →</button></footer>
+</aside>
+
+<!-- ============ CHAT (BigIA) ============ -->
+<button class="chatfab" id="chatFab" data-open-chat aria-label="Abrir BigIA, asistente de pedidos">
+  <img src="/assets/img/logo.png" width="40" height="40" alt=""><span><b>BigIA ✦</b><small><i class="dot"></i>¿Te ayudo?</small></span>
+</button>
+<section class="chat" id="chat" role="dialog" aria-modal="false" aria-labelledby="ch-t" hidden>
+  <header class="chat__h"><img src="/assets/img/logo.png" width="38" height="38" alt=""><div><h2 id="ch-t">BigIA ✦</h2><small><i class="dot"></i>Asistente de pedidos</small></div>
+    <button class="x" id="chatClose" aria-label="Cerrar chat">✕</button></header>
+  <div class="chat__log" id="chatLog" aria-live="polite"></div>
+  <div class="chat__chips" id="chatChips"></div>
+  <form class="chat__in" id="chatForm"><label class="sr-only" for="chatText">Escribí tu mensaje</label>
+    <input id="chatText" autocomplete="off" placeholder="Quiero una Cheese Bacon doble…" maxlength="600">
+    <button class="mic" type="button" id="micBtn" aria-label="Hablar" hidden><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <button class="send" type="submit" aria-label="Enviar"><svg viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-2-6z" fill="currentColor"/></svg></button></form>
+  <div class="voicebar" id="voiceBar" hidden><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="voiceSt">Tocá el micrófono y hablá</span>
+    <label class="switch"><input type="checkbox" id="handsFree"><span>Manos libres</span></label></div>
+  <p class="chat__disc">BigIA es una IA y puede equivocarse. Confirmá tu pedido por WhatsApp.</p>
+</section>
+
+<!-- ============ MOBILE ACTION BAR ============ -->
+<div class="mbar" id="mbar">
+  <button class="mbar__ai" data-open-chat aria-label="Abrir BigIA"><img src="/assets/img/logo.png" width="34" height="34" alt=""></button>
+  <button class="mbar__cart" id="mbarCart" aria-label="Ver pedido"><span id="mbarCount">0</span><b id="mbarTot">Tu pedido</b></button>
+  <a class="btn btn--accent" href="#pedido" data-funnel-start>Pedir →</a>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="/js/data.js"></script>
+<script src="/js/config.js"></script>
+<script src="/js/app.js" defer></script>
+</body>
+</html>
