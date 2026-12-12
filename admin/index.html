@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es-BO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BIGUER · Backoffice</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1E1A17">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+<div id="login" class="login" hidden>
+  <form class="login__card" id="loginForm" novalidate>
+    <img src="/assets/img/logo.png" alt="BIGUER" width="72" height="72">
+    <h1>Backoffice</h1>
+    <p class="muted">Ingresá con el correo y la contraseña que te dio el dueño.</p>
+    <label>Correo<input type="email" name="email" autocomplete="username" required></label>
+    <label>Contraseña<input type="password" name="password" autocomplete="current-password" required minlength="8"></label>
+    <button class="btn btn--primary" type="submit">Entrar</button>
+    <p class="form-msg" id="loginMsg" role="alert"></p>
+  </form>
+</div>
+
+<div id="shell" class="shell" hidden>
+  <nav class="side" aria-label="Secciones">
+    <a class="side__brand" href="#/"><img src="/assets/img/logo.png" alt="" width="36" height="36"><span>BIGUER</span></a>
+    <div id="nav" class="side__nav"></div>
+    <div class="side__me" id="me"></div>
+  </nav>
+  <main id="view" class="view" tabindex="-1"></main>
+</div>
+<div id="toasts" class="toasts" aria-live="polite"></div>
+<div id="boot" class="boot"><div class="spinner" aria-label="Cargando"></div></div>
+<noscript>El backoffice necesita JavaScript.</noscript>
+
+<script src="/js/config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script type="module" src="/admin/app.js"></script>
+</body>
+</html>

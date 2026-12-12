@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es-BO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Seguí tu Biguer · BIGUER</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F79837">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,800&display=swap" rel="stylesheet">
+<style>
+  :root { --red:#F79837; --red-600:#E8821F; --wine:#1E1A17; --wine-2:#2B2520; --cream:#FCF4C4; --cream-2:#F3E3A6; --paper:#FFFAE6; --mustard:#FFC94D; --ink:#2A1F16; --wa:#25D366; --ok:#2F9E5B; --bad:#C2410C; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { font-family: "DM Sans", system-ui, sans-serif; color: var(--ink); background: var(--paper); min-height: 100vh; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  .band { background: var(--red); color: var(--wine); padding: 22px 20px 96px; position: relative; overflow: hidden; text-align: center; }
+  .band::before { content: ""; position: absolute; inset: 0; background: url("/assets/brand/wordmark.png") center 115% / 140% auto no-repeat; opacity: .12; filter: brightness(0); pointer-events: none; }
+  .top { display: flex; align-items: center; justify-content: space-between; max-width: 640px; margin: 0 auto; position: relative; }
+  .top img { width: 52px; height: 52px; border-radius: 50%; }
+  .top a.home { font-weight: 800; font-size: .85rem; text-decoration: none; background: var(--wine); color: var(--cream); padding: 9px 16px; border-radius: 99px; }
+  .kicker { font-weight: 800; letter-spacing: .14em; text-transform: uppercase; font-size: .75rem; margin: 28px 0 6px; position: relative; }
+  h1 { font-family: Anton, Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: clamp(2.6rem, 11vw, 5rem); line-height: .92; margin: 0; letter-spacing: .01em; position: relative; color: var(--cream); text-shadow: 3px 3px 0 var(--wine); }
+  .sub { font-size: 1.05rem; max-width: 34ch; margin: 12px auto 0; position: relative; font-weight: 600; }
+  .drip { display: block; width: 100%; height: 34px; margin-top: -1px; color: var(--red); }
+  .card { max-width: 600px; margin: -92px auto 32px; background: #fff; border-radius: 28px; box-shadow: 0 24px 60px -24px rgba(30,26,23,.45); padding: 24px; position: relative; }
+  .meta { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .code { font-family: Anton, sans-serif; font-size: 1.9rem; letter-spacing: .03em; }
+  .no { color: #7a6a58; font-weight: 600; font-size: .9rem; }
+  .pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 99px; font-weight: 800; font-size: .8rem; background: var(--cream); }
+  .eta { margin: 14px 0 4px; padding: 12px 14px; border-radius: 16px; background: var(--cream); font-weight: 600; }
+  ol.tl { list-style: none; margin: 18px 0 8px; padding: 0; }
+  ol.tl li { display: grid; grid-template-columns: 30px 1fr auto; gap: 12px; align-items: center; padding: 10px 0; position: relative; color: #9b8b78; }
+  ol.tl li::before { content: ""; position: absolute; left: 14px; top: -10px; height: 20px; width: 2px; background: #e9dcc0; }
+  ol.tl li:first-child::before { display: none; }
+  .dot { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: #f1e6cc; font-size: .9rem; position: relative; z-index: 1; }
+  li.done { color: var(--ink); } li.done .dot { background: var(--wine); color: var(--cream); } li.done::before { background: var(--wine); }
+  li.now { color: var(--ink); font-weight: 800; } li.now .dot { background: var(--red); color: var(--wine); animation: pulse 1.6s infinite; } li.now::before { background: var(--wine); }
+  .t { font-variant-numeric: tabular-nums; font-size: .85rem; }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(247,152,55,.6); } 70% { box-shadow: 0 0 0 12px rgba(247,152,55,0); } 100% { box-shadow: 0 0 0 0 rgba(247,152,55,0); } }
+  .cancel { margin: 16px 0; padding: 14px; border-radius: 16px; background: #fde7dc; color: var(--bad); font-weight: 700; }
+  h2 { font-family: Anton, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 1.25rem; margin: 22px 0 8px; letter-spacing: .02em; }
+  ul.items { list-style: none; margin: 0; padding: 0; }
+  ul.items li { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px dashed #eadbb9; }
+  .total { display: flex; justify-content: space-between; font-weight: 800; font-size: 1.15rem; padding-top: 12px; }
+  .btn { display: flex; justify-content: center; align-items: center; gap: 8px; width: 100%; margin-top: 18px; padding: 15px 18px; border-radius: 99px; font-weight: 800; text-decoration: none; border: 0; font-size: 1rem; cursor: pointer; }
+  .btn--wa { background: var(--wa); color: #06311a; }
+  .btn--ghost { background: var(--cream); color: var(--wine); }
+  .btn:focus-visible, a:focus-visible { outline: 3px solid var(--wine); outline-offset: 3px; }
+  .muted { color: #7a6a58; font-size: .85rem; text-align: center; margin-top: 14px; }
+  .skeleton { height: 14px; border-radius: 8px; background: linear-gradient(90deg, #f3ead4, #fbf5e3, #f3ead4); background-size: 200% 100%; animation: sh 1.2s infinite; margin: 12px 0; }
+  @keyframes sh { to { background-position: -200% 0; } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="top">
+    <a href="/" aria-label="Volver a BIGUER"><img src="/assets/img/logo.png" alt="BIGUER" width="52" height="52"></a>
+    <a class="home" href="/">Volver al inicio</a>
+  </div>
+  <p class="kicker">Seguí tu Biguer</p>
+  <h1 id="headline">Buscando tu pedido…</h1>
+  <p class="sub" id="subline">Un segundo, estamos revisando la plancha.</p>
+</header>
+<svg class="drip" viewBox="0 0 1200 34" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 0h1200v8c-40 0-48 20-70 20s-22-20-60-20-36 14-60 14-30-14-70-14-44 24-70 24-26-24-64-24-40 12-66 12-34-12-70-12-40 20-66 20-28-20-62-20-44 10-70 10-36-10-70-10-42 22-68 22-28-22-64-22-40 14-66 14-38-14-70-14-38 18-62 18-30-18-64-18-40 10-66 10-36-10-62-10V0z"/></svg>
+
+<main class="card" id="card" aria-live="polite">
+  <div class="skeleton" style="width:40%"></div><div class="skeleton"></div><div class="skeleton" style="width:70%"></div>
+</main>
+
+<script src="/js/config.js"></script>
+<script>
+(function () {
+  "use strict";
+  var CFG = window.BIGUER_CONFIG || {};
+  var CALL_CENTER = "59175345585"; // Santos Dumont WhatsApp (linktr.ee/bigdogburger.scz)
+  var TZ = "America/La_Paz";
+  var $card = document.getElementById("card"), $h = document.getElementById("headline"), $s = document.getElementById("subline");
+  var token = new URLSearchParams(location.search).get("t") || "";
+  var timer = null;
+
+  var COPY = {
+    "new":              ["¡Recibimos tu pedido!", "La sucursal lo está revisando. En un ratito lo confirma."],
+    "confirmed":        ["¡Pedido confirmado!", "Ya está en la fila de la plancha."],
+    "preparing":        ["Armando tu Biguer", "Pan brioche tostado, salsas listas."],
+    "on_grill":         ["En la plancha 🔥", "Smash, smash. Así se hace una Biguer."],
+    "ready":            ["¡Lista tu Biguer!", "Pasá a recogerla, te está esperando calentita."],
+    "out_for_delivery": ["En camino 🛵", "Tu pedido ya salió de la sucursal."],
+    "delivered":        ["¡A disfrutar!", "Gracias por elegir The Biguer Way™."],
+    "cancelled":        ["Pedido cancelado", "Si fue un error, escribinos por WhatsApp."]
+  };
+  var LABEL = { "new": "Recibido", "confirmed": "Confirmado", "preparing": "Preparando", "on_grill": "En la plancha", "ready": "Listo", "out_for_delivery": "En camino", "delivered": "Entregado", "cancelled": "Cancelado" };
+  var ICON = { "new": "🧾", "confirmed": "✓", "preparing": "🍞", "on_grill": "🔥", "ready": "🍔", "out_for_delivery": "🛵", "delivered": "🧡" };
+
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function hhmm(iso) { try { return new Intl.DateTimeFormat("es-BO", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: TZ }).format(new Date(iso)); } catch (e) { return ""; } }
+  function money(n) { return "Bs " + (Math.round(Number(n) * 100) / 100).toString(); }
+  function wa(num, text) { return "https://wa.me/" + num + "?text=" + encodeURIComponent(text); }
+
+  function notFound(why) {
+    $h.textContent = "No encontramos ese pedido";
+    $s.textContent = why || "Revisá el link que te llegó por WhatsApp.";
+    $card.innerHTML = '<p>Puede que el link esté incompleto. Si hiciste un pedido, la sucursal lo tiene igual: escribinos y te ayudamos.</p>' +
+      '<a class="btn btn--wa" href="' + wa(CALL_CENTER, "¡Hola BIGUER! Quiero consultar por mi pedido.") + '" target="_blank" rel="noopener">Escribir por WhatsApp</a>' +
+      '<a class="btn btn--ghost" href="/">Ir a BIGUER</a>';
+  }
+
+  function render(o) {
+    var c = COPY[o.status] || COPY["new"];
+    $h.textContent = c[0]; $s.textContent = c[1];
+    document.title = c[0] + " · " + o.code + " · BIGUER";
+    var steps = o.service === "delivery" ? ["new", "confirmed", "preparing", "on_grill", "ready", "out_for_delivery", "delivered"] : ["new", "confirmed", "preparing", "on_grill", "ready", "delivered"];
+    var at = {}; (o.events || []).forEach(function (e) { at[e.status] = e.at; });
+    var cur = steps.indexOf(o.status);
+    var tl = o.status === "cancelled" ? "" : '<ol class="tl">' + steps.map(function (s, i) {
+      var cls = i < cur || (i === cur && s === "delivered") ? "done" : i === cur ? "now" : "";
+      var label = s === "delivered" && o.service !== "delivery" ? "Entregado en sucursal" : LABEL[s];
+      return '<li class="' + cls + '"' + (cls === "now" ? ' aria-current="step"' : "") + '><span class="dot" aria-hidden="true">' + (ICON[s] || "") + '</span><span>' + esc(label) + '</span><span class="t">' + (at[s] ? hhmm(at[s]) : "") + '</span></li>';
+    }).join("") + "</ol>";
+    var eta = "";
+    if (["new", "confirmed", "preparing", "on_grill"].indexOf(o.status) > -1) {
+      var base = o.scheduled_for ? new Date(o.scheduled_for) : new Date(new Date(o.created_at).getTime() + ((o.store && o.store.prep_minutes) || 20) * 60000);
+      eta = '<div class="eta">⏱️ ' + (o.scheduled_for ? "Programado para las " : "Lista aproximadamente a las ") + hhmm(base) + "</div>";
+    }
+    var store = o.store || {};
+    var items = (o.items || []).map(function (i) { return "<li><span>" + esc(i.qty) + "× " + esc(i.name) + "</span></li>"; }).join("");
+    $card.innerHTML =
+      '<div class="meta"><div><div class="code">' + esc(o.code) + '</div><div class="no">' + (o.order_no ? "Pedido #" + esc(o.order_no) + " del día · " : "") + esc(store.name || "") + '</div></div>' +
+      '<span class="pill">' + (o.service === "delivery" ? "🛵 Delivery" : "🛍️ Para recoger") + "</span></div>" +
+      (o.first_name ? '<p style="margin:14px 0 0">Hola <b>' + esc(o.first_name) + "</b> 👋</p>" : "") +
+      eta + tl +
+      (o.status === "cancelled" ? '<div class="cancel">Este pedido fue cancelado' + (o.cancel_reason ? ": " + esc(o.cancel_reason) : "") + ".</div>" : "") +
+      "<h2>Tu pedido</h2><ul class=\"items\">" + items + "</ul>" +
+      (Number(o.delivery_fee) > 0 ? '<div class="total" style="font-weight:600;font-size:1rem"><span>Envío</span><span>' + money(o.delivery_fee) + "</span></div>" : "") +
+      '<div class="total"><span>Total</span><span>' + money(o.total) + "</span></div>" +
+      '<a class="btn btn--wa" href="' + wa(store.whatsapp || CALL_CENTER, "¡Hola BIGUER! Consulto por mi pedido " + o.code) + '" target="_blank" rel="noopener">Consultar el pedido ' + esc(o.code) + "</a>" +
+      '<p class="muted">Se actualiza solo cada 15 segundos.</p>';
+  }
+
+  function load() {
+    fetch(CFG.supabaseUrl + "/rest/v1/rpc/track_order", { method: "POST", headers: { apikey: CFG.supabaseKey, Authorization: "Bearer " + CFG.supabaseKey, "Content-Type": "application/json" }, body: JSON.stringify({ token: token }) })
+      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+      .then(function (x) {
+        if (!x.ok || !x.j || x.j.error) { clearInterval(timer); return notFound(); }
+        render(x.j);
+        if (x.j.status === "delivered" || x.j.status === "cancelled") clearInterval(timer);
+      })
+      .catch(function () { $s.textContent = "Sin conexión. Reintentamos en unos segundos…"; });
+  }
+
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(token)) return notFound();
+  if (!CFG.supabaseUrl || !CFG.supabaseKey) return notFound("El seguimiento en vivo todavía no está activado.");
+  load();
+  timer = setInterval(function () { if (!document.hidden) load(); }, 15000);
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) load(); });
+})();
+</script>
+</body>
+</html>
