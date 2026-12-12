@@ -59,6 +59,18 @@ Sin `ANTHROPIC_API_KEY` el sitio funciona igual: el chat muestra "BigIA se está
 
 ---
 
+## Deploy en Cloudflare (Workers + Static Assets)
+
+El sitio se publica como un Worker `biguer`: los archivos estáticos se sirven tal cual (copiados a `.cf-public/` al construir) y `src/worker.mjs` atiende `/api/bigia` reutilizando `api/bigia.js`.
+
+```bash
+npm install
+cf auth login          # aprobación en el navegador, sin API token
+cf deploy
+```
+
+Sin `ANTHROPIC_API_KEY` el sitio funciona igual y BigIA muestra "se está preparando". Para activarla, el dueño carga el secreto directamente en Cloudflare (Workers → biguer → Settings → Variables and Secrets) o con `npx wrangler secret put ANTHROPIC_API_KEY --name biguer`. Nunca va en el código.
+
 ## Variables de entorno (Vercel → Project → Settings → Environment Variables)
 
 | Variable | Para qué | ¿Obligatoria? |
