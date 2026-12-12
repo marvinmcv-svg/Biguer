@@ -49,30 +49,48 @@
     st.querySelector("span").innerHTML = n ? `<b>${n} de ${N}</b> sucursales abiertas ahora` : esc(nextOpenLabel());
     st.querySelector(".dot").classList.toggle("off", !n);
     const now = B.nowLocal();
+    $("#heroOpen").innerHTML = `<i class="dot${n ? "" : " off"}"></i><span>${n ? `${n} de ${N} abiertas ahora` : esc(nextOpenLabel())}</span>`;
+    $("#heroClock").textContent = `${now.hhmm} · Ma–Do 18:00`;
     $("#clock").innerHTML = `<i class="dot${n ? "" : " off"}"></i><span>${now.hhmm} en Santa Cruz · <b>${n} de ${N}</b> abiertas</span>`;
     renderBranches();
     fillBranchSelects();
   }
+  let placeSel = B.branches[0].id;
   function renderBranches() {
     const now = B.nowLocal();
     const order = [2, 3, 4, 5, 6, 0, 1];
-    $("#branchGrid").innerHTML = B.branches.map((b) => {
+    const tabs = $("#placeTabs");
+    tabs.innerHTML = B.branches.map((b, i) => {
       const s = B.branchStatus(b);
-      const cls = s.open ? (s.closingSoon ? "soon" : "") : "closed";
-      const label = s.open ? (s.closingSoon ? `Cierra pronto · ${s.closesAt}` : `Abierto · hasta ${s.closesAt}`) : s.label;
-      const hrs = order.map((d) => `<li class="${d === now.day ? "today" : ""}"><span>${B.DAYS[d][0].toUpperCase() + B.DAYS[d].slice(1)}</span><span>${b.hours[d] ? b.hours[d].join(" – ") : "Cerrado"}</span></li>`).join("");
-      return `<article class="bcard reveal in">
+      return `<button class="place" type="button" role="tab" id="pl-${b.id}" aria-controls="branchGrid" aria-selected="${b.id === placeSel}" data-place="${b.id}">${esc(b.name)}
+        <span class="place__pill" aria-hidden="true">${s.open ? "● Abierto" : "Cerrado"}</span>${i === 1 ? `<span class="place__pill place__pill--l" aria-hidden="true">${esc(b.since)}</span>` : ""}</button>`;
+    }).join("");
+    const b = branchById(placeSel), s = B.branchStatus(b);
+    const label = s.open ? (s.closingSoon ? `Cierra pronto · ${s.closesAt}` : `Abierto · hasta ${s.closesAt}`) : s.label;
+    const hrs = order.map((d) => `<li class="${d === now.day ? "today" : ""}"><span>${B.DAYS[d]}</span><span>${b.hours[d] ? b.hours[d].join(" – ") : "Cerrado"}</span></li>`).join("");
+    const grid = $("#branchGrid"); grid.setAttribute("role", "tabpanel"); grid.setAttribute("aria-labelledby", `pl-${b.id}`);
+    grid.innerHTML = `<article class="bcard" data-b="${b.id}">
+      <div class="bcard__info">
         <span class="bcard__since">${esc(b.since)}</span>
-        <h3>${esc(b.name)}</h3>
-        <span class="status ${cls}"><i class="dot${s.open ? (s.closingSoon ? " warn" : "") : " off"}"></i>${esc(label)}</span>
+        <span class="status"><i class="dot${s.open ? (s.closingSoon ? " warn" : "") : " off"}"></i>${esc(label)}</span>
         <p>${esc(b.address)}${b.plus ? `<br><small>${esc(b.plus)}</small>` : ""}</p>
-        <ul class="hours">${hrs}</ul>
         <div class="bcard__a">
           <a class="btn btn--dark btn--sm" href="${esc(b.maps)}" target="_blank" rel="noopener">Cómo llegar ↗</a>
           <a class="btn btn--wa btn--sm" href="${waLink(b.whatsapp, "¡Hola BIGUER! ")}" target="_blank" rel="noopener">WhatsApp +${b.whatsapp.slice(3, 4)}${b.whatsapp.slice(4, 7)} ${b.whatsapp.slice(7)}</a>
-        </div></article>`;
-    }).join("");
+          <button class="btn btn--primary btn--sm" type="button" data-pick-branch="${b.id}">Pedir acá →</button>
+        </div>
+      </div>
+      <ul class="hours" aria-label="Horarios">${hrs}</ul></article>`;
   }
+  document.addEventListener("click", (e) => {
+    const p = e.target.closest("[data-place]"); if (p) { placeSel = p.dataset.place; renderBranches(); $(`#pl-${placeSel}`).focus(); }
+    const pb = e.target.closest("[data-pick-branch]"); if (pb) startFunnel("pickup", pb.dataset.pickBranch, 2);
+  });
+  $("#placeTabs").addEventListener("keydown", (e) => {
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    const i = B.branches.findIndex((b) => b.id === placeSel); placeSel = B.branches[(i + (e.key === "ArrowRight" ? 1 : B.branches.length - 1)) % B.branches.length].id;
+    renderBranches(); $(`#pl-${placeSel}`).focus();
+  });
   function branchOptions(includeCenter) {
     return B.branches.map((b) => { const s = B.branchStatus(b); return `<option value="${b.id}">${esc(b.name)} · ${s.open ? "Abierta" : "Cerrada"}</option>`; }).join("")
       + (includeCenter ? `<option value="general">Consultas generales</option>` : "");
@@ -84,51 +102,83 @@
     if (v1) ob.value = v1; if (v2) fb.value = v2;
   }
 
-  /* ================= hero carousel ================= */
-  const hero = $(".hero"), slides = $$(".slide"), dots = $("#dots");
+  /* ================= hero: smash showroom (one Biguer at a time) ================= */
+  // Colour pairs are design choices (brand palette), not facts.
+  const TONES = {
+    "cheese-bacon": ["#F79837", "#2B1A10", "#FCF4C4"], tommy: ["#2B1A10", "#F79837", "#FFC94D"], crispy: ["#FFC94D", "#2B1A10", "#F79837"],
+    suiza: ["#FCF4C4", "#7A2E12", "#FFC94D"], premium: ["#7A2E12", "#FFC94D", "#FCF4C4"], "fried-onion": ["#B4540A", "#FCF4C4", "#FFC94D"],
+    "big-pina": ["#FFC94D", "#7A2E12", "#FCF4C4"], "clasica-kids": ["#FCF4C4", "#2B1A10", "#F79837"],
+  };
+  const hero = $(".hero"), heroItems = B.menu[0].items, dots = $("#dots"), fig = $("#heroFig");
   let cur = 0, timer = null, paused = false;
-  slides.forEach((s, i) => {
+  heroItems.forEach((it, i) => {
     const b = document.createElement("button");
-    b.setAttribute("role", "tab"); b.setAttribute("aria-label", s.getAttribute("aria-label")); b.setAttribute("aria-selected", i === 0);
+    b.type = "button"; b.setAttribute("role", "tab"); b.setAttribute("aria-label", it.name); b.setAttribute("aria-selected", i === 0);
+    b.innerHTML = `<img src="/assets/img/${it.img}-sm.webp" alt="" width="62" height="46" loading="lazy">`;
     b.addEventListener("click", () => { go(i); restart(); });
     dots.appendChild(b);
   });
-  function go(i) {
-    cur = (i + slides.length) % slides.length;
-    slides.forEach((s, j) => { const on = j === cur; s.classList.toggle("is-active", on); s.toggleAttribute("inert", !on); });
+  heroItems.forEach((it) => { const im = new Image(); im.decoding = "async"; if (it !== heroItems[0]) setTimeout(() => { im.src = `/assets/img/${it.img}.webp`; }, 1800); });
+  function go(i, first) {
+    cur = (i + heroItems.length) % heroItems.length;
+    const it = heroItems[cur], t = TONES[it.id] || TONES["cheese-bacon"];
+    hero.style.setProperty("--bg", t[0]); hero.style.setProperty("--ink", t[1]); hero.style.setProperty("--acc", t[2]);
+    const img = $("#heroImg");
+    img.src = `/assets/img/${it.img}.webp`; img.alt = `Biguer ${it.name}`;
+    $("#heroN").textContent = `${String(cur + 1).padStart(2, "0")} / ${String(heroItems.length).padStart(2, "0")}`;
+    $("#heroName").textContent = it.name;
+    $("#heroTag").textContent = it.tagline || "";
+    $("#heroPrice").textContent = it.s;
+    $("#heroDouble").textContent = it.d ? `Doble Bs ${it.d}` : "Solo Simple";
+    $("#heroAdd").dataset.add = `${it.id}-s`;
     $$("button", dots).forEach((d, j) => d.setAttribute("aria-selected", j === cur));
-    const light = slides[cur].dataset.tone === "light";
-    hero.classList.toggle("on-light", light);
-    $("#hdr").classList.toggle("on-light", light && window.scrollY < 40);
+    const th = $$("button", dots)[cur]; if (!first && th && dots.scrollWidth > dots.clientWidth) dots.scrollTo({ left: th.offsetLeft - dots.clientWidth / 2 + th.offsetWidth / 2, behavior: reduced ? "auto" : "smooth" });
+    if (!first && !reduced) { fig.classList.remove("smash"); void fig.offsetWidth; fig.classList.add("smash"); }
+    document.querySelector('meta[name="theme-color"]').setAttribute("content", t[0]);
   }
-  function restart() { clearInterval(timer); if (!reduced && !paused) timer = setInterval(() => { if (!document.hidden) go(cur + 1); }, 6500); }
+  function restart() { clearInterval(timer); if (!reduced && !paused) timer = setInterval(() => { if (!document.hidden && hero.getBoundingClientRect().bottom > 0) go(cur + 1); }, 5200); }
   $("#prevSlide").addEventListener("click", () => { go(cur - 1); restart(); });
   $("#nextSlide").addEventListener("click", () => { go(cur + 1); restart(); });
-  hero.addEventListener("mouseenter", () => { paused = true; clearInterval(timer); });
-  hero.addEventListener("mouseleave", () => { paused = false; restart(); });
-  hero.addEventListener("focusin", () => { paused = true; clearInterval(timer); });
-  hero.addEventListener("focusout", () => { paused = false; restart(); });
+  const stage = $(".hero__stage");
+  stage.addEventListener("mouseenter", () => { paused = true; clearInterval(timer); });
+  stage.addEventListener("mouseleave", () => { paused = false; restart(); });
+  stage.addEventListener("focusin", () => { paused = true; clearInterval(timer); });
+  stage.addEventListener("focusout", () => { paused = false; restart(); });
   dots.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") { go(cur + 1); $$("button", dots)[cur].focus(); } if (e.key === "ArrowLeft") { go(cur - 1); $$("button", dots)[cur].focus(); } });
   let tx = null;
-  $("#slides").addEventListener("touchstart", (e) => { tx = e.touches[0].clientX; }, { passive: true });
-  $("#slides").addEventListener("touchend", (e) => { if (tx == null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50) { go(cur + (dx < 0 ? 1 : -1)); restart(); } tx = null; });
-  go(0); restart();
+  fig.addEventListener("touchstart", (e) => { tx = e.touches[0].clientX; }, { passive: true });
+  fig.addEventListener("touchend", (e) => { if (tx == null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 40) { go(cur + (dx < 0 ? 1 : -1)); restart(); } tx = null; });
+  go(0, true); restart();
 
-  /* QR card */
-  if (!sessionStorage.getItem("bg_qr_x") && innerWidth >= 1080) $("#qrCard").hidden = false;
-  $(".qr__x").addEventListener("click", () => { $("#qrCard").hidden = true; sessionStorage.setItem("bg_qr_x", "1"); });
+  /* fit a single line of giant type edge to edge (hero "BIGUERS", footer "BIGUER") */
+  function fit(el, maxPx) {
+    if (!el) return;
+    const box = el.parentElement.clientWidth - (el.dataset.pad ? +el.dataset.pad : 0);
+    el.style.fontSize = "100px";
+    const w = el.scrollWidth || 1;
+    const px = Math.min(maxPx || 9999, Math.floor(100 * box / w * .995));
+    el.style.fontSize = px + "px";
+    if (el.id === "heroGiant") hero.style.setProperty("--gs", px + "px");
+  }
+  function fitAll() { fit($("#heroGiant"), Math.max(120, Math.min(420, innerHeight * .44))); fit($(".ftr__giant")); }
+  fitAll();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitAll);
+  let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(fitAll, 120); });
 
   /* ================= header ================= */
   const hdr = $("#hdr");
+  let lastY = scrollY;
   function onScroll() {
-    const tick = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--tick")) || 44;
-    const solid = window.scrollY > tick;
-    hdr.classList.toggle("is-solid", solid);
-    hdr.classList.toggle("on-light", !solid && slides[cur].dataset.tone === "light");
+    const y = scrollY;
+    hdr.classList.toggle("is-solid", y > 30);
+    hdr.classList.toggle("is-hidden", y > 600 && y > lastY + 4 && mnav.hidden);
+    if (y < lastY - 4 || y < 600) hdr.classList.remove("is-hidden");
+    lastY = y;
   }
-  addEventListener("scroll", onScroll, { passive: true }); onScroll();
+  addEventListener("scroll", onScroll, { passive: true });
   const mnav = $("#mnav"), navBtn = $("#navOpen");
   navBtn.addEventListener("click", () => { const open = mnav.hidden; mnav.hidden = !open; navBtn.setAttribute("aria-expanded", open); document.body.style.overflow = open ? "hidden" : ""; });
+  onScroll();
   mnav.addEventListener("click", (e) => { if (e.target.closest("a,button")) { mnav.hidden = true; navBtn.setAttribute("aria-expanded", "false"); document.body.style.overflow = ""; } });
 
   /* ================= manifesto + stats ================= */
@@ -164,26 +214,29 @@
       const sz = it[size] == null ? "s" : size;
       const price = it[sz];
       const id = `${it.id}-${sz}${combos[it.id] ? "-combo" : ""}`;
-      const tag = it.star ? `<span class="card__tag card__tag--star">La más pedida</span>` : it.kids ? `<span class="card__tag">Kids · solo Simple</span>` : "";
-      return `<article class="card${it.star ? " card--star" : ""}${i >= 6 ? " is-more" : ""} reveal in" data-id="${it.id}">
-        ${tag}<span class="card__tl">${esc(it.tagline || "")}</span>
-        <div class="card__ph"><img src="/assets/img/${it.img}${it.star ? "" : "-sm"}.webp" alt="Biguer ${esc(it.name)}" loading="lazy" width="520" height="400"></div>
+      const tag = it.star ? `<span class="card__tag">★ La más pedida</span>` : it.kids ? `<span class="card__tag card__tag--kids">Kids · solo Simple</span>` : "";
+      const tone = (TONES[it.id] || [])[0] || "#F79837";
+      return `<article class="card" data-id="${it.id}" style="--tone:${tone}${tone === "#2B1A10" || tone === "#7A2E12" || tone === "#B4540A" ? ";--cardfg:#FCF4C4" : ""}">
+        <div class="card__top"><span class="card__no">N.º ${String(i + 1).padStart(2, "0")}</span>${tag}</div>
         <h3>${esc(it.name)}</h3>
+        <div class="card__ph"><img src="/assets/img/${it.img}-sm.webp" alt="Biguer ${esc(it.name)}" loading="lazy" width="520" height="400"></div>
+        <span class="card__tl">${esc(it.tagline || "")}</span>
         <p>${esc(it.desc)}</p>
-        <label class="card__combo"><input type="checkbox" ${combos[it.id] ? "checked" : ""} aria-label="Hacerla combo"> <span><span class="cl">Hacela </span>combo +Bs 20</span></label>
+        <label class="card__combo"><input type="checkbox" ${combos[it.id] ? "checked" : ""}> <span>Hacela combo · +Bs 20</span></label>
         <div class="card__f"><span class="price"><small>Bs</small>${price + (combos[it.id] ? B.comboUpgrade.price : 0)}</span>
           <button class="plus" data-add="${id}" aria-label="Agregar ${esc(CAT[id].name)}">+</button></div>
       </article>`;
-    }).join("") + (items.length > 6 ? `<button class="btn btn--outline more" id="moreBtn" type="button">Ver las ${items.length} Biguers ↓</button>` : "");
+    }).join("");
     $$(".card__combo input", grid).forEach((inp) => inp.addEventListener("change", renderMenu));
-    const mb = $("#moreBtn"); if (mb) mb.addEventListener("click", () => { grid.classList.add("show-all"); mb.remove(); });
   }
   $$("#sizeSeg button").forEach((b) => b.addEventListener("click", () => {
     size = b.dataset.size; $$("#sizeSeg button").forEach((x) => x.setAttribute("aria-checked", x === b)); renderMenu();
   }));
   renderMenu();
-  $("#drinkChips").innerHTML = B.drinks.map((d) => `<button class="chip" data-add="${d.id}">${esc(d.name)} <b>+</b></button>`).join("");
-  $("#extraChips").innerHTML = B.extras.map((d) => `<button class="chip" data-add="${d.id}">${esc(d.name)} <b>Bs ${d.price}</b></button>`).join("");
+  const row = (d) => `<li><button type="button" data-add="${d.id}" aria-label="Agregar ${esc(d.name)}, Bs ${d.price}"><span class="nm">${esc(d.name)}</span><span class="ld" aria-hidden="true"></span><span class="pr">${d.price}</span></button></li>`;
+  $("#sideList").innerHTML = B.sides.map(row).join("") + B.sides.map((d) => `<li class="board__desc">${esc(d.desc)}</li>`).join("");
+  $("#drinkChips").innerHTML = B.drinks.map(row).join("");
+  $("#extraChips").innerHTML = B.extras.map(row).join("");
 
   /* ================= cart ================= */
   let cart = store.get("biguer_cart", {});
@@ -421,10 +474,6 @@
   const igIco = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
   $("#igGrid").innerHTML = B.feed.map((p) => `<a href="${esc(p.url)}" target="_blank" rel="noopener" aria-label="${esc(p.alt)} en Instagram">${igIco}<img src="/assets/img/${p.img}-sm.webp" alt="" loading="lazy" width="520" height="400"><span>${esc(p.alt)}</span></a>`).join("");
   $("#yr").textContent = new Date().getFullYear();
-
-  /* footer: one dropdown at a time */
-  $$("#ftrGroups details").forEach((d) => d.addEventListener("toggle", () => { if (d.open && innerWidth > 860) $$("#ftrGroups details").forEach((o) => { if (o !== d) o.open = false; }); }));
-  document.addEventListener("click", (e) => { if (innerWidth > 860 && !e.target.closest("#ftrGroups")) $$("#ftrGroups details").forEach((o) => (o.open = false)); });
 
   /* reveal */
   const rio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); rio.unobserve(e.target); } }), { threshold: .12 });

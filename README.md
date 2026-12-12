@@ -23,6 +23,24 @@ Todo dato del negocio sale de fuentes públicas de BIGUER (Instagram @biguer.scz
 - **Backend**: Supabase (Postgres + Auth + Realtime). Toda la lógica de dinero y estados está en la base (RPCs con `security definer` y row-level security).
 - **Deploy**: Vercel (archivos estáticos + `api/`).
 
+## Dirección de arte (referencias Mobbin)
+
+El homepage "Smash Showroom" se armó a partir de estas referencias de Mobbin (adaptadas, no copiadas):
+
+| Sección | Referencia | Qué tomamos |
+|---|---|---|
+| Hero | [Eat Hungry Tiger](https://mobbin.com/sites/sections/0a65ae4c-404c-4d2d-bc70-bef248345510) | Palabra gigante de borde a borde entre reglas punteadas, botones píldora |
+| Hero (selector) | MANA (búsqueda "food brand product showcase") | Una Biguer al centro, flechas + nombre en píldora, el color de la página cambia por Biguer |
+| Hero (sello) | [Monte](https://mobbin.com/sites/sections/2f083c6a-8cf1-40af-823b-bee1ce8f419a) | Sello circular giratorio, datos en vivo en las esquinas |
+| Manifiesto | [Oatly](https://mobbin.com/sites/sections/cac3b53a-8f30-4dfa-9627-7285c9cba0d6) | Muro de tipografía con stickers volando |
+| Menú | Yellowbird / Graza | Grilla con bordes, píldoras de etiqueta, sombra dura en los CTA |
+| Papas, bebidas, extras | [Monte](https://mobbin.com/sites/sections/9cea9d4c-5557-44cf-97e4-41d7d086df12) · [Corgi](https://mobbin.com/sites/sections/9df7bc10-f0b2-4ad1-99b1-2dbab807ab6b) | Pizarra tipográfica con precios alineados |
+| Sucursales | [Craft Agency](https://mobbin.com/sites/sections/b9f10246-c8f9-47a1-9b5b-777dd981534e) | Nombres gigantes apilados, el activo sólido |
+| Historia | [Eat Hungry Tiger](https://mobbin.com/sites/sections/2331ed49-dec3-4209-aef8-dae217fa3578) | Foto a media pantalla + panel oscuro con titular fuerte |
+| Footer | [Waka Waka](https://mobbin.com/sites/sections/98fd09b2-7134-404b-a9df-d6d91c49ec54) · [KOBU](https://mobbin.com/sites/sections/92720ac4-a34f-4460-854c-ba4c969c697e) | La marca de borde a borde como cierre |
+
+Todas las fotos son del propio BIGUER; los colores por Biguer en el hero son decisión de diseño (paleta de la marca).
+
 ## Correrlo localmente
 
 ```bash
