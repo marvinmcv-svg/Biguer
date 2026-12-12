@@ -1,0 +1,13 @@
+{
+  "name": "biguer",
+  "private": true,
+  "description": "BIGUER — sitio web, asistente de pedidos BigIA y backoffice.",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "seed": "node scripts/seed-sql.js > supabase/seed.sql"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.20.0"
+  }
+}
