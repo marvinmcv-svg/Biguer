@@ -87,12 +87,21 @@ test("upsell is offered at most once per conversation", async () => {
   assert.equal(b.suggestion, null);
 });
 
-test("delivery is refused while the owner has not confirmed it", async () => {
+test("delivery: needs an address or location, readback and WhatsApp mention the fee is quoted", async () => {
+  assert.equal(B.config.delivery, true);
   const s = sess();
-  const r = await T.runTool("set_order_details", { service: "delivery" }, s);
-  assert.equal(B.config.delivery, false);
-  assert.ok(r.errors.length);
-  assert.notEqual(s.state.order.service, "delivery");
+  await T.runTool("cart_add", { items: [{ item: "cheese-bacon-s", qty: 1 }] }, s);
+  const r = await T.runTool("set_order_details", { service: "delivery", branch: "santos-dumont", when: "asap", name: "Ana", phone: "71234567" }, s);
+  assert.equal(s.state.order.service, "delivery");
+  assert.deepEqual(r.missing, ["address"]);
+  const loc = await T.runTool("request_location", {}, s);
+  assert.equal(loc.shown, true);
+  await T.runTool("set_order_details", { address: "Av. Beni 3er anillo", reference: "portón negro" }, s);
+  const p = await T.runTool("prepare_order", {}, s);
+  assert.ok(p.summary, JSON.stringify(p));
+  assert.match(p.summary, /Delivery desde \*\*Santos Dumont\*\* a Av\. Beni/);
+  assert.match(p.summary, /envío \(se confirma por WhatsApp\)/);
+  assert.doesNotMatch(p.summary, /Bs \d+ de envío/);
 });
 
 test("phone validation: Bolivian mobile, 8 digits starting with 6 or 7", async () => {

@@ -182,7 +182,7 @@ function waText(st, code, trackUrl) {
   const o = st.order, b = branchFind(o.branch);
   let t = `¡Hola BIGUER! 🍔 Pedido por BigIA ${o.service === "delivery" ? "con delivery" : "para recoger"} en ${b ? b.name : ""}.\n\n`;
   t += Object.entries(st.cart).map(([k, q]) => `• ${q}× ${CAT[k].name} — ${money(CAT[k].price * q)}`).join("\n");
-  t += `\n*Total: ${money(total(st.cart))}*\n\n👤 ${o.name}\n📱 +591 ${o.phone}\n⏰ ${o.when === "asap" ? "Lo antes posible" : `A las ${o.when}`}`;
+  t += `\n*Total: ${money(total(st.cart))}*${o.service === "delivery" ? " + envío (por confirmar)" : ""}\n\n👤 ${o.name}\n📱 +591 ${o.phone}\n⏰ ${o.when === "asap" ? "Lo antes posible" : `A las ${o.when}`}`;
   if (o.address) t += `\n📍 ${o.address}${o.reference ? ` (${o.reference})` : ""}`;
   if (o.location) t += `\n📌 https://maps.google.com/?q=${o.location.lat},${o.location.lng}`;
   if (o.payment) t += `\n💵 ${o.payment}`;
@@ -367,7 +367,7 @@ async function runTool(name, input, sess) {
       const b = branchFind(st.order.branch); const e = timeCheck(b, st.order.when, sess.now); if (e) return { error: e };
       st.stage = "awaiting_confirmation"; st.token = tokenFor(st);
       const v = cartView(st.cart);
-      const summary = v.lines.map((l) => `- ${l.qty}× ${l.name} — ${money(l.line_total)}`).join("\n") + `\n**Total: ${v.total_text}**\nPara recoger en **${b.name}** · ${st.order.when === "asap" ? "lo antes posible" : `a las ${st.order.when}`}\nA nombre de ${st.order.name} · +591 ${st.order.phone}${st.order.notes ? `\nNota: ${st.order.notes}` : ""}`;
+      const summary = v.lines.map((l) => `- ${l.qty}× ${l.name} — ${money(l.line_total)}`).join("\n") + `\n**Total: ${v.total_text}**${st.order.service === "delivery" ? " + envío (se confirma por WhatsApp)" : ""}\n${st.order.service === "delivery" ? `Delivery desde **${b.name}** a ${st.order.address || "tu ubicación compartida"}` : `Para recoger en **${b.name}**`} · ${st.order.when === "asap" ? "lo antes posible" : `a las ${st.order.when}`}\nA nombre de ${st.order.name} · +591 ${st.order.phone}${st.order.notes ? `\nNota: ${st.order.notes}` : ""}`;
       sess.emit({ type: "readback", summary });
       return { token: st.token, summary, total: v.total, instruction: "Mostrá el resumen, preguntá si confirma y TERMINÁ el turno. No digas que está confirmado." };
     }

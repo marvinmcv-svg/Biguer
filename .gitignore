@@ -5,3 +5,6 @@ node_modules/
 .cf-public/
 dist/
 .cloudflare/
+e2e-shots/
+test-results/
+playwright-report/

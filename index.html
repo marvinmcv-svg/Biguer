@@ -228,10 +228,17 @@
           <div class="field"><label for="fPhone">WhatsApp <small>(8 dígitos, para seguir tu pedido)</small></label>
             <div class="phone"><span>+591</span><input id="fPhone" inputmode="numeric" autocomplete="tel-national" maxlength="8" required pattern="[67][0-9]{7}"></div></div>
           <div class="field"><label for="fBranch">Sucursal</label><select id="fBranch" required></select></div>
-          <div class="field" id="addrField" hidden><label for="fAddr">Dirección y referencia</label><input id="fAddr" maxlength="160"></div>
+          <div class="addr" id="addrField" hidden>
+            <div class="field"><label for="fAddr">Dirección de entrega</label><input id="fAddr" maxlength="160" autocomplete="street-address" placeholder="Av. Beni, 3er anillo, calle 5 #120"></div>
+            <div class="field"><label for="fRef">Referencia <small>(opcional)</small></label><input id="fRef" maxlength="120" placeholder="Portón negro, frente a la farmacia"></div>
+            <button type="button" class="btn btn--ghost btn--sm locbtn" id="fLoc">📍 Usar mi ubicación actual</button>
+            <p class="mini locst" id="fLocSt" aria-live="polite"></p>
+            <p class="note" id="fShipNote"></p>
+          </div>
           <div class="field"><span class="lbl">¿Para cuándo?</span><div class="chips" id="whenChips"></div>
             <input id="fWhen" type="time" hidden aria-label="Hora programada"></div>
           <div class="field"><label for="fNote">Nota <small>(opcional)</small></label><input id="fNote" maxlength="200" placeholder="Sin pepinillo, bebida Coca Cola…"></div>
+          <label class="remember"><input type="checkbox" id="fRemember" checked> Recordar mis datos en este teléfono</label>
         </fieldset>
         <fieldset class="step" data-step="4">
           <legend>4 · Revisá y enviá</legend>
@@ -240,6 +247,7 @@
         <p class="fmsg" id="fMsg" role="status" aria-live="polite"></p>
         <div class="funnel__nav">
           <button type="button" class="btn btn--ghost" id="fBack" hidden>← Atrás</button>
+          <span class="funnel__tot" id="fTot" aria-live="polite"></span>
           <button type="button" class="btn btn--accent btn--lg" id="fNext">Siguiente →</button>
         </div>
       </form>

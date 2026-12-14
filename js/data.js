@@ -30,8 +30,10 @@
       locale: "es-BO",
       phonePrefix: "591",
       phoneDigits: 8,
-      // Delivery is not mentioned in any public post. Kept off until the owner confirms (needs owner input).
-      delivery: false,
+      // [OWNER] Delivery turned on at the owner's request (2026-12-14). Zones and fee are not published:
+      // the fee is quoted by the branch over WhatsApp before the order is prepared (needs owner input).
+      delivery: true,
+      deliveryNote: "El costo de envío depende de tu zona: la sucursal te lo confirma por WhatsApp antes de preparar tu pedido.",
       trackPath: "/seguimiento/",
     },
 

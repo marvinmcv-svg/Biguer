@@ -388,7 +388,9 @@ select:focus, input:focus { border-color: var(--red); outline: none; }
 .mini-cart { background: var(--wine-2); border-radius: 20px; padding: 14px; margin-bottom: 14px; }
 .mini-cart ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .mini-cart li { display: flex; align-items: center; gap: 10px; }
-.mini-cart li span { flex: 1; }
+.mini-cart li > span:first-child { flex: 1; min-width: 0; }
+.mini-cart li > b { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.mini-cart .qty { display: flex; gap: 6px; flex: none; }
 .mini-cart .tot { display: flex; justify-content: space-between; border-top: 1px dashed #5a4a3c; margin-top: 10px; padding-top: 10px; font-weight: 700; }
 .mini-cart .tot b { color: var(--mustard); font: 400 1.6rem var(--font-display); }
 .picker { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; max-height: 320px; overflow: auto; padding-right: 4px; }
@@ -492,7 +494,7 @@ select:focus, input:focus { border-color: var(--red); outline: none; }
 /* ---------- mobile action bar + toast ---------- */
 .mbar { display: none; }
 .toast { visibility: hidden; position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 140%); z-index: 120; background: var(--wine); color: var(--cream); padding: 12px 20px; border-radius: 999px;
-  font-weight: 500; box-shadow: var(--shadow); transition: transform .45s var(--ease); max-width: calc(100% - 32px); text-align: center; }
+  font-weight: 500; box-shadow: var(--shadow); transition: transform .45s var(--ease); max-width: calc(100% - 32px); text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .toast.on { transform: translate(-50%, 0); visibility: visible; }
 body.chat-open .toast { bottom: 170px; }
 
@@ -629,3 +631,35 @@ body.chat-open .toast { bottom: 170px; }
 .card:hover, .card:focus-within { color: var(--cardfg, var(--brown)); }
 .card:hover .card__f, .card:focus-within .card__f { border-top-color: currentColor; }
 .card:hover .card__tag--kids { background: var(--paper); }
+
+/* ---------- funnel CX v3: delivery, nudges, totals ---------- */
+.addr { display: grid; gap: 2px; padding: 16px; margin-bottom: 16px; border-radius: 20px; background: var(--brown-2); box-shadow: inset 0 0 0 2px #4a3323; }
+.locbtn { justify-self: start; color: var(--mustard); }
+.locbtn[aria-pressed="true"] { --bg: var(--mustard); --fg: var(--brown); color: var(--brown); background: var(--mustard); box-shadow: none; }
+.locst { margin: 6px 0 0; font-size: .85rem; min-height: 1.2em; }
+.locst a { color: var(--mustard); }
+.note, .receipt__ship { margin: 10px 0 0; font: 500 .74rem/1.45 var(--font-mono); letter-spacing: .03em; color: var(--mustard); }
+.receipt__ship { color: var(--burnt); border-top: 1px dashed #d9c58a; padding-top: 10px; }
+.receipt__h { margin: 0 0 10px; font: 400 1.3rem/1 var(--font-display); text-transform: uppercase; }
+.remember { display: flex; align-items: center; gap: 10px; font-size: .9rem; margin: 2px 0 8px; cursor: pointer; }
+.remember input { width: 20px; height: 20px; accent-color: var(--orange); padding: 0; }
+.funnel__nav { flex-wrap: wrap; }
+.funnel__tot { margin-left: auto; font: 500 .8rem/1.2 var(--font-mono); letter-spacing: .04em; text-transform: uppercase; }
+.funnel__tot b { color: var(--mustard); font: 400 1.5rem/1 var(--font-display); letter-spacing: 0; margin-left: 4px; }
+.funnel__nav #fNext { margin-left: 0; }
+.nudge { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 12px 14px; margin-bottom: 12px; border-radius: 18px; background: var(--orange); color: var(--brown); border: 2px solid var(--brown); box-shadow: 0 4px 0 #000; animation: fadeUp .4s var(--ease); }
+.nudge img { width: 60px; flex: none; }
+.nudge p { margin: 0; flex: 1 1 160px; font-size: .9rem; line-height: 1.35; }
+.nudge .btn { --bg: var(--brown); --fg: var(--mustard); }
+.success { text-align: left; }
+.success__p { margin: 0; opacity: .9; }
+.success > span { font: 400 1.6rem/1 var(--font-display); text-transform: uppercase; }
+@media (max-width: 760px) {
+  .funnel__nav { position: sticky; bottom: 0; z-index: 5; margin: 0 -18px; padding: 12px 18px calc(12px + env(safe-area-inset-bottom)); background: var(--brown); border-top: 1px solid #4a3323; }
+  .funnel__tot { order: -1; flex-basis: 100%; margin: 0 0 4px; text-align: right; }
+  .funnel__tot:empty { display: none; }
+  .funnel__nav #fNext { flex: 1; margin-left: auto; }
+  .orderbar .seg { flex-wrap: wrap; }
+  .orderbar .seg button { flex: 1 1 30%; padding: .6em .4em; font-size: .8rem; gap: 5px; }
+  .orderbar .seg button svg { width: 16px; height: 16px; }
+}

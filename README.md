@@ -49,6 +49,7 @@ npm install
 
 ```bash
 npm test
+npm run e2e        # Playwright end to end: desktop, Pixel 7 y teléfono de 360px (capturas en e2e-shots/)
 ```
 
 ```bash
@@ -92,7 +93,7 @@ Después de agregar variables, hacé **Redeploy** en Vercel.
 - Habla como BIGUER: voseo cruceño, Bs, horario de La Paz (`America/La_Paz`).
 - **El modelo nunca hace cuentas.** Todos los precios, totales, combos y horarios salen de herramientas deterministas (`api/_tools.js`) que leen `js/data.js`. Si Supabase está conectado, la base vuelve a calcular el precio con `menu_items`.
 - **Confirmación en el servidor.** Un pedido solo se envía si el cliente respondió un "sí" claro al resumen, y el carrito no cambió desde ese resumen (token). Si dice "sí, pero sin cebolla", no se envía.
-- Para recoger únicamente (el delivery está apagado hasta que el dueño lo confirme; ver abajo).
+- Para recoger, delivery o venir en grupo. Delivery: el cliente escribe su dirección y referencia o comparte su ubicación (link de Google Maps en el WhatsApp); el costo de envío **no se publica**: la sucursal lo confirma por WhatsApp antes de preparar (`config.delivery` / `config.deliveryNote` en `js/data.js`).
 - Modo voz con el navegador (Web Speech API, sin servicios extra): pulsar para hablar o manos libres.
 - Si Claude rechaza una consulta por seguridad, BigIA deriva a una persona por WhatsApp.
 
@@ -203,7 +204,7 @@ Todo lo que se ve en el sitio está en `js/data.js`: menú y precios, sucursales
 
 Estos datos no están publicados en ninguna fuente pública de BIGUER, así que el sitio no los inventa:
 
-1. **Delivery**: ¿hacen? ¿zonas y costo? (Hoy el sitio y BigIA solo toman pedidos para recoger.)
+1. **Delivery** (ya activado): ¿zonas y costo de envío? Hoy el sitio y BigIA dicen que el costo se confirma por WhatsApp; si nos pasan una tabla de zonas, se muestra en el paso 3.
 2. **Horario de San Aurelio por día** (se usó el de la bio: martes a domingo 18:00–22:45).
 3. **Medios de pago** aceptados (efectivo, QR, tarjeta…).
 4. **Alérgenos** de cada Biguer.

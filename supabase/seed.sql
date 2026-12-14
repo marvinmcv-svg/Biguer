@@ -2,8 +2,8 @@
 begin;
 
 insert into public.stores (id, name, whatsapp, address, plus_code, open_time, close_time, hours, sort, accepts_pickup, accepts_delivery) values
-  ('santos-dumont', 'Santos Dumont', '59175345585', 'Av. Santos Dumont entre 5to y 6to anillo, B/El Deber calle 3', null, '18:00', '22:45', '{"0":["18:00","22:45"],"2":["18:00","22:30"],"3":["18:00","22:30"],"4":["18:00","22:30"],"5":["18:00","22:45"],"6":["18:00","22:45"]}'::jsonb, 0, true, false),
-  ('san-aurelio', 'San Aurelio', '59176995889', 'Av. San Aurelio entre 2do y 3er anillo', '5RXM+58, Santa Cruz de la Sierra', '18:00', '22:45', '{"0":["18:00","22:45"],"2":["18:00","22:45"],"3":["18:00","22:45"],"4":["18:00","22:45"],"5":["18:00","22:45"],"6":["18:00","22:45"]}'::jsonb, 1, true, false)
+  ('santos-dumont', 'Santos Dumont', '59175345585', 'Av. Santos Dumont entre 5to y 6to anillo, B/El Deber calle 3', null, '18:00', '22:45', '{"0":["18:00","22:45"],"2":["18:00","22:30"],"3":["18:00","22:30"],"4":["18:00","22:30"],"5":["18:00","22:45"],"6":["18:00","22:45"]}'::jsonb, 0, true, true),
+  ('san-aurelio', 'San Aurelio', '59176995889', 'Av. San Aurelio entre 2do y 3er anillo', '5RXM+58, Santa Cruz de la Sierra', '18:00', '22:45', '{"0":["18:00","22:45"],"2":["18:00","22:45"],"3":["18:00","22:45"],"4":["18:00","22:45"],"5":["18:00","22:45"],"6":["18:00","22:45"]}'::jsonb, 1, true, true)
 on conflict (id) do update set name = excluded.name, whatsapp = excluded.whatsapp, address = excluded.address, plus_code = excluded.plus_code,
   open_time = excluded.open_time, close_time = excluded.close_time, hours = excluded.hours, sort = excluded.sort;
 
