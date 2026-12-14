@@ -137,8 +137,9 @@ body::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-in
 .hero__rule { height: 4px; color: var(--ink); background: var(--dots); opacity: .7; }
 .hero__giant { display: block; width: max-content; margin: 0 auto; font: 400 26vw/.82 var(--font-display); text-transform: uppercase; text-align: center; white-space: nowrap; letter-spacing: -.005em;
   color: var(--ink); padding-top: .04em; transition: color .5s var(--ease); }
-.hero__burger { grid-area: fig; position: relative; z-index: 2; margin: calc(var(--gs, 26vw) * -.5) 0 0; aspect-ratio: 4 / 3; display: grid; place-items: center; }
-.hero__burger img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 34px 40px rgba(43,26,16,.38)); }
+.hero__burger { grid-area: fig; position: relative; z-index: 2; margin: calc(var(--gs, 26vw) * -.5) 0 0; aspect-ratio: 4 / 3; min-width: 0; min-height: 0; }
+/* the photos have different proportions: pin the image inside a fixed 4:3 frame so a taller shot can never grow the frame and shove the layout */
+.hero__burger img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: 50% 60%; filter: drop-shadow(0 34px 40px rgba(43,26,16,.38)); }
 .hero__burger.smash img { animation: smash .75s var(--spring) both; }
 .hero__burger::after { content: ""; position: absolute; left: 16%; right: 16%; bottom: 4%; height: 9%; border-radius: 50%; background: rgba(43,26,16,.28); filter: blur(14px); z-index: -1; }
 .spin { position: absolute; right: -2%; top: 8%; width: clamp(96px, 12vw, 150px); aspect-ratio: 1; border-radius: 50%; background: var(--acc); color: var(--ink);
@@ -526,6 +527,13 @@ body.chat-open .toast { bottom: 170px; }
 .opt[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--orange), 0 4px 0 var(--orange); }
 .receipt { border: 2px solid var(--brown); box-shadow: 0 6px 0 rgba(0,0,0,.35); font-family: var(--font-mono); font-size: .85rem; }
 
+/* phone version: same drop, much smaller scale swing so the swap doesn't zoom in and out */
+@keyframes smash-sm {
+  0% { opacity: 0; transform: translateY(-28px) scale(1.04) rotate(-4deg); }
+  55% { opacity: 1; transform: translateY(3px) scale(1.02, .97) rotate(1deg); }
+  78% { transform: translateY(-2px) scale(.995, 1.01) rotate(-.5deg); }
+  100% { opacity: 1; transform: none; }
+}
 @keyframes smash {
   0% { opacity: 0; transform: translateY(-60px) scale(1.18) rotate(-8deg); }
   55% { opacity: 1; transform: translateY(6px) scale(1.06, .9) rotate(2deg); }
@@ -566,12 +574,15 @@ body.chat-open .toast { bottom: 170px; }
   .pillbtn--cart { padding: 0 11px; }
   .brand img { width: 46px; height: 46px; }
   .hero__stage { grid-template-columns: 1fr; grid-template-areas: "pre" "type" "fig" "pick" "buy" "thumbs"; padding-bottom: 24px; }
-  .hero__burger { margin-top: calc(var(--gs, 26vw) * -.42); width: min(100%, 460px); justify-self: center; }
+  .hero__burger { margin-top: calc(var(--gs, 26vw) * -.42); width: min(90%, 420px); justify-self: center; }
+  .hero__burger.smash img { animation-name: smash-sm; }
   .spin { width: 84px; right: 8px; top: -2%; }
   .spin text { font-size: 15px; }
   .spin b { font-size: 2rem; }
   .arrow { width: 46px; height: 46px; }
   .hero__name { min-width: 0; flex: 1; }
+  .hero__name b { white-space: nowrap; font-size: clamp(1.6rem, 8.4vw, 2.2rem); max-width: 100%; }
+  .hero__tag { white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; font-size: clamp(.62rem, 2.9vw, .78rem); letter-spacing: .1em; }
   .hero__picker { width: 100%; justify-content: space-between; }
   .hero__buy { grid-area: buy; display: flex; justify-self: center; align-items: center; gap: 12px; margin-top: 16px; flex-wrap: wrap; justify-content: center; position: relative; z-index: 3; }
   .hero__price, #heroAdd { grid-area: auto; justify-self: auto; }
