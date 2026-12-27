@@ -82,6 +82,61 @@ test("menu: size, combo and cart drawer", async ({ page }, info) => {
   await expect(drawer).toBeHidden();
 });
 
+test("combo builder: burger, size and drink go into the WhatsApp order", async ({ page }, info) => {
+  await page.goto("/");
+  await page.locator("#combo").scrollIntoViewIfNeeded();
+  await expect(page.locator("#cbAdd")).toHaveText("Agregar combo · Bs 62");
+  await page.locator('#cbBurgers [data-cb="crispy"]').click();
+  await page.locator('#cbSize [data-cbsize="d"]').click();
+  await page.locator('#cbDrinks [data-cbdrink="sprite"]').click();
+  await expect(page.locator("#cbCanT")).toHaveText("SPRITE");
+  await expect(page.locator("#cbAdd")).toHaveText("Agregar combo · Bs 72");
+  await shot(page, info, "03b-combo");
+  await page.locator("#cbAdd").click();
+  await expect(page.locator("#toast")).toContainText("Combo Crispy Doble con Sprite");
+  // kids has no Doble
+  await page.locator('#cbBurgers [data-cb="clasica-kids"]').click();
+  await expect(page.locator('#cbSize [data-cbsize="d"]')).toBeDisabled();
+  await expect(page.locator("#cbAdd")).toHaveText("Agregar combo · Bs 40");
+  await page.goto("/#pedido");
+  await page.locator('[data-intent="pickup"]').click();
+  await expect(page.locator(".mini-cart")).toContainText("Combo Crispy Doble (bebida: Sprite)");
+  await next(page);
+  await page.fill("#fName", "Ana"); await page.fill("#fPhone", "71234567");
+  await next(page); await next(page);
+  const wa = await waText(page);
+  expect(wa.text).toContain("1× Combo Crispy Doble (bebida: Sprite) — Bs 72");
+});
+
+test("menu card opens the customise sheet with extras and sides", async ({ page }, info) => {
+  await page.goto("/");
+  await page.locator("#biguers").scrollIntoViewIfNeeded();
+  await page.locator('.card[data-id="tommy"] [data-custom]').click();
+  const sh = page.locator("#sheet");
+  await expect(sh).toBeVisible();
+  await expect(page.locator("#shT")).toHaveText("Tommy");
+  await expect(page.locator("#shAdd")).toContainText("Bs 42");
+  await sh.locator('[data-shx="x-tocino"][data-d="1"]').click();
+  await sh.locator('[data-shx="x-cheddar"][data-d="1"]').click();
+  await sh.locator('[data-shside="papas"]').click();
+  await expect(page.locator("#shAdd")).toContainText("Bs 65");
+  await page.locator('#shSize [data-shsize="d"]').click();
+  await expect(page.locator("#shAdd")).toContainText("Bs 75");
+  await shot(page, info, "03c-sheet");
+  await page.locator("#shAdd").click();
+  await expect(sh).toBeHidden();
+  await expect(page.locator("#toast")).toContainText("Tommy Doble + 3 extras");
+  await page.mouse.wheel(0, -400); await page.waitForTimeout(500);   // the header comes back on scroll up
+  await page.locator("#cartOpen").click();
+  await expect(page.locator("#cartTotal")).toHaveText("Bs 75");
+  await page.keyboard.press("Escape");
+  // Escape also closes the sheet
+  await page.locator('.card[data-id="suiza"] [data-custom]').click();
+  await expect(sh).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(sh).toBeHidden();
+});
+
 test("funnel: pickup order from hero to WhatsApp", async ({ page }, info) => {
   await page.goto("/");
   await page.locator("#heroAdd").click();               // Cheese Bacon Simple, Bs 42
@@ -203,9 +258,12 @@ test("funnel: group / table request", async ({ page }) => {
 test("branches, BigIA fallback and order tracking", async ({ page }, info) => {
   await page.goto("/");
   await page.locator("#sucursales").scrollIntoViewIfNeeded();
-  await page.locator('[data-place="san-aurelio"]').click();
-  await expect(page.locator(".bcard")).toContainText("Av. San Aurelio");
-  await expect(page.locator(".hours li")).toHaveCount(7);
+  // both branches side by side, each with its own week of hours
+  await expect(page.locator(".bcard")).toHaveCount(2);
+  await expect(page.locator('.bcard[data-b="san-aurelio"]')).toContainText("Av. San Aurelio");
+  await expect(page.locator('.bcard[data-b="santos-dumont"]')).toContainText("Av. Santos Dumont");
+  await expect(page.locator('.bcard[data-b="san-aurelio"] .hours li')).toHaveCount(7);
+  await expect(page.locator("#clock")).toContainText("Hoy");
   await shot(page, info, "10-branches");
   await page.locator('.bcard [data-pick-branch="san-aurelio"]').click();
   await expect(page.locator("#fBranch")).toHaveValue("san-aurelio");

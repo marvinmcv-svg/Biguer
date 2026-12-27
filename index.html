@@ -167,24 +167,38 @@
       </div>
     </div>
   </div>
-  <div class="grid" id="menuGrid"></div>
+  <div class="wrap"><p class="menu__combo"><img src="/assets/img/papas-sm.webp" width="44" height="32" alt="" loading="lazy">Cualquiera en <b>combo +Bs 20</b> · papas + bebida. <a href="#combo">Armá tu combo →</a></p></div>
+  <div class="grid wrap" id="menuGrid"></div>
+  <p class="menu__hint wrap">Tocá una Biguer para sumarle extras y acompañamientos.</p>
 </section>
 
 <!-- ============ COMBO ============
      Mobbin ref: MANA (one huge word + product), Graza (giant hard-shadow pill CTA). -->
 <section class="combo" id="combo" aria-labelledby="cb-t">
   <div class="marquee" aria-hidden="true"><div class="marquee__t">COMBO ✦ PAPAS + BEBIDA ✦ COMBO ✦ PAPAS + BEBIDA ✦ COMBO ✦ PAPAS + BEBIDA ✦ COMBO ✦ PAPAS + BEBIDA ✦&nbsp;</div></div>
-  <div class="combo__in wrap">
-    <h2 class="sr-only" id="cb-t">Convertí tu Biguer en combo: papas y bebida por Bs 20</h2>
-    <p class="combo__big" aria-hidden="true"><span>+Bs</span>20</p>
-    <div class="combo__art reveal">
-      <img class="cb-b" src="/assets/img/fried-onion.webp" width="1000" height="622" alt="Biguer Fried Onion" loading="lazy">
-      <img class="cb-f" src="/assets/img/papas.webp" width="435" height="309" alt="Papas fritas" loading="lazy">
+  <div class="wrap cbx">
+    <div class="cbx__art" aria-hidden="true">
+      <img class="cbx__b" id="cbImg" src="/assets/img/cheese-bacon.webp" width="982" height="724" alt="" loading="lazy">
+      <span class="cbx__plus">+</span>
+      <img class="cbx__f" src="/assets/img/papas.webp" width="435" height="309" alt="" loading="lazy">
+      <span class="cbx__plus">+</span>
+      <span class="cbx__can" id="cbCan"><span id="cbCanT">COCA COLA</span></span>
     </div>
-    <div class="combo__copy reveal">
-      <p class="mono">Convertí tu Biguer en combo</p>
-      <p class="combo__lede">Papas + bebida, con cualquier Biguer, Simple o Doble.</p>
-      <a href="#biguers" class="btn btn--hard btn--xl">Elegí tu Biguer →</a>
+    <div class="cbx__form">
+      <p class="mono">Combo +Bs 20 · papas + bebida</p>
+      <h2 class="display" id="cb-t">Armá tu combo</h2>
+      <p class="cbx__lbl" id="cbL1">1 · Tu Biguer</p>
+      <div class="cbx__burgers" id="cbBurgers" role="radiogroup" aria-labelledby="cbL1"></div>
+      <div class="seg seg--size" role="radiogroup" aria-label="Tamaño del combo" id="cbSize">
+        <button type="button" role="radio" aria-checked="true" data-cbsize="s">Simple</button>
+        <button type="button" role="radio" aria-checked="false" data-cbsize="d">Doble</button>
+      </div>
+      <p class="cbx__lbl">2 · Papas fritas</p>
+      <p class="cbx__ok"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Incluidas en el combo</p>
+      <p class="cbx__lbl" id="cbL3">3 · Elegí tu bebida</p>
+      <div class="cbx__drinks" id="cbDrinks" role="radiogroup" aria-labelledby="cbL3"></div>
+      <div class="cbx__sum" id="cbSum"></div>
+      <button type="button" class="btn btn--hard btn--lg btn--block" id="cbAdd">Agregar combo</button>
     </div>
   </div>
 </section>
@@ -195,7 +209,7 @@
   <div class="wrap">
     <div class="board__head">
       <h2 class="display" id="ex-t">Para acompañar</h2>
-      <p class="mono">Tocá cualquier línea para sumarla a tu pedido</p>
+      <p class="mono">Tocá + para sumarlo a tu pedido</p>
     </div>
     <div class="board__cols">
       <div class="board__col"><h3>Papas</h3><ul class="board__list" id="sideList"></ul>
@@ -265,12 +279,10 @@
      Mobbin ref: Craft Agency (locations as giant stacked names; the active one solid, the rest faded; one address card). -->
 <section class="branches" id="sucursales" aria-labelledby="br-t">
   <div class="wrap">
-    <div class="branches__top">
-      <h2 class="mono" id="br-t">Nuestras casas</h2>
-      <p class="clock" id="clock"><i class="dot"></i><span></span></p>
-    </div>
-    <div class="places" role="tablist" aria-label="Sucursales" id="placeTabs"></div>
-    <div id="branchGrid"></div>
+    <p class="mono">Sucursales · Santa Cruz</p>
+    <h2 class="display" id="br-t">Dos casas, una Biguer</h2>
+    <p class="clock" id="clock"><i class="dot"></i><span></span></p>
+    <div class="bgrid" id="branchGrid"></div>
   </div>
 </section>
 
@@ -332,6 +344,24 @@
 <button class="chatfab" id="chatFab" data-open-chat aria-label="Abrir BigIA, asistente de pedidos">
   <img src="/assets/img/logo.png" width="40" height="40" alt=""><span><b>BigIA ✦</b><small><i class="dot"></i>¿Te ayudo?</small></span>
 </button>
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet__card" role="dialog" aria-modal="true" aria-labelledby="shT">
+    <button class="x sheet__x" type="button" id="shClose" aria-label="Cerrar">✕</button>
+    <div class="sheet__ph"><img id="shImg" src="/assets/img/cheese-bacon-sm.webp" width="520" height="400" alt=""></div>
+    <div class="sheet__h"><div><p class="mono">Personalizá tu</p><h2 id="shT">Biguer</h2></div><b id="shBase"></b></div>
+    <div class="seg seg--size" role="radiogroup" aria-label="Tamaño" id="shSize">
+      <button type="button" role="radio" aria-checked="true" data-shsize="s">Simple</button>
+      <button type="button" role="radio" aria-checked="false" data-shsize="d">Doble</button>
+    </div>
+    <label class="card__combo sheet__combo"><input type="checkbox" id="shCombo"> <span>Hacela combo · papas + bebida +Bs 20</span></label>
+    <h3 class="mono sheet__lbl">Extras</h3>
+    <ul class="sheet__ex" id="shExtras"></ul>
+    <h3 class="mono sheet__lbl">Para acompañar</h3>
+    <div class="sheet__sides" id="shSides"></div>
+    <button type="button" class="btn btn--dark btn--lg btn--block sheet__add" id="shAdd">Agregar al pedido</button>
+  </div>
+</div>
+
 <section class="chat" id="chat" role="dialog" aria-modal="false" aria-labelledby="ch-t" hidden>
   <header class="chat__h"><img src="/assets/img/logo.png" width="38" height="38" alt=""><div><h2 id="ch-t">BigIA ✦</h2><small><i class="dot"></i>Asistente de pedidos</small></div>
     <button class="x" id="chatClose" aria-label="Cerrar chat">✕</button></header>
