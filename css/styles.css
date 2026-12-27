@@ -802,3 +802,21 @@ body.sheet-open { overflow: hidden; }
 .bcard .hours li.today { background: var(--brown); color: var(--mustard); }
 .bcard .hours li.today span:first-child::before { content: none; }
 @media (max-width: 860px) { .bgrid { grid-template-columns: 1fr; } }
+
+/* ---- Simple / Doble everywhere ---- */
+.hero__price { align-items: center; }
+.hero__sz { display: grid; gap: 4px; margin-left: 8px; }
+.hero__sz button { border: 2px solid var(--ink); background: transparent; color: var(--ink); border-radius: 999px; padding: .38em .8em; min-height: 32px;
+  font: 500 .68rem/1 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; cursor: pointer; text-align: left; transition: background .2s, color .2s; }
+.hero__sz button span { font: inherit; margin: 0; max-width: none; letter-spacing: inherit; }
+.hero__sz button[aria-checked="true"] { background: var(--ink); color: var(--bg); }
+.hero__sz button:disabled { opacity: .35; cursor: not-allowed; }
+.card__sz { display: flex; gap: 0; padding: 3px; border-radius: 999px; border: 1.5px solid var(--brown); align-self: start; margin-top: 2px; }
+.card__sz button { border: 0; background: none; color: var(--brown); border-radius: 999px; padding: .45em .8em; min-height: 30px;
+  font: 500 .64rem/1 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; cursor: pointer; white-space: nowrap; }
+.card__sz button[aria-checked="true"] { background: var(--brown); color: var(--mustard); }
+.card__sz--one { border-style: dashed; padding: .55em .9em; font: 500 .6rem/1 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; opacity: .7; }
+@media (max-width: 760px) { .card__sz button { padding: .45em .55em; font-size: .58rem; } .hero__sz button { min-height: 30px; } }
+.line__up { display: inline-block; margin-top: 6px; border: 1.5px dashed currentColor; background: none; color: inherit; border-radius: 999px; padding: .35em .8em;
+  font: 600 .72rem/1 var(--font-body); cursor: pointer; }
+.line__up:hover { background: var(--mustard); color: var(--brown); border-style: solid; }

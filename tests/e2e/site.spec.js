@@ -137,6 +137,32 @@ test("menu card opens the customise sheet with extras and sides", async ({ page 
   await expect(sh).toBeHidden();
 });
 
+test("Simple / Doble: hero switch, per-card switch and 'Hacela doble' in the cart", async ({ page }, info) => {
+  await page.goto("/");
+  // hero
+  await expect(page.locator("#heroPrice")).toHaveText("42");
+  await page.locator('#heroSz [data-hsz="d"]').click();
+  await expect(page.locator("#heroPrice")).toHaveText("52");
+  await shot(page, info, "01b-hero-doble");
+  await page.locator("#heroAdd").click();
+  await expect(page.locator("#toast")).toContainText("Cheese Bacon Doble");
+  // menu card: only that card changes
+  await page.locator("#biguers").scrollIntoViewIfNeeded();
+  await page.locator('.card[data-id="crispy"] [data-csz="d"]').click();
+  await expect(page.locator('.card[data-id="crispy"] .price')).toContainText("52");
+  await expect(page.locator('.card[data-id="suiza"] .price')).toContainText("42");
+  await expect(page.locator('.card[data-id="clasica-kids"] .card__sz')).toHaveText("Solo Simple");
+  await page.locator('.card[data-id="suiza"] .plus').click();          // Suiza Simple
+  // cart upsell turns the Simple into a Doble
+  await page.mouse.wheel(0, -400); await page.waitForTimeout(500);
+  await page.locator("#cartOpen").click();
+  await expect(page.locator("#cartTotal")).toHaveText("Bs 94");
+  await page.locator('[data-dbl="suiza-s"]').click();
+  await expect(page.locator("#cartTotal")).toHaveText("Bs 104");
+  await expect(page.locator("#cartBody")).toContainText("Suiza Doble");
+  await expect(page.locator('[data-dbl]')).toHaveCount(0);
+});
+
 test("funnel: pickup order from hero to WhatsApp", async ({ page }, info) => {
   await page.goto("/");
   await page.locator("#heroAdd").click();               // Cheese Bacon Simple, Bs 42

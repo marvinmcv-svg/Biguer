@@ -118,14 +118,25 @@
     $("#heroN").textContent = `${String(cur + 1).padStart(2, "0")} / ${String(heroItems.length).padStart(2, "0")}`;
     $("#heroName").textContent = it.name;
     $("#heroTag").textContent = it.tagline || "";
-    $("#heroPrice").textContent = it.s;
-    $("#heroDouble").textContent = it.d ? `Doble Bs ${it.d}` : "Solo Simple";
-    $("#heroAdd").dataset.add = `${it.id}-s`;
+    renderHeroSize();
     $$("button", dots).forEach((d, j) => d.setAttribute("aria-selected", j === cur));
     const th = $$("button", dots)[cur]; if (!first && th && dots.scrollWidth > dots.clientWidth) dots.scrollTo({ left: th.offsetLeft - dots.clientWidth / 2 + th.offsetWidth / 2, behavior: reduced ? "auto" : "smooth" });
     if (!first && !reduced) { fig.classList.remove("smash"); void fig.offsetWidth; fig.classList.add("smash"); }
     document.querySelector('meta[name="theme-color"]').setAttribute("content", t[0]);
   }
+  // Simple / Doble switch next to the hero price. The choice carries over between slides.
+  let heroSize = "s";
+  function renderHeroSize() {
+    const it = heroItems[cur], sz = it.d == null ? "s" : heroSize;
+    $("#heroPrice").textContent = it[sz];
+    $$("#heroSz button").forEach((b) => b.setAttribute("aria-checked", b.dataset.hsz === sz));
+    const dbl = $('#heroSz [data-hsz="d"]'); dbl.disabled = it.d == null;
+    $("#heroDbl").textContent = it.d == null ? "—" : `+${it.d - it.s}`;
+    dbl.setAttribute("aria-label", it.d == null ? "Doble no disponible" : `Doble, Bs ${it.d}`);
+    $("#heroAdd").dataset.add = `${it.id}-${sz}`;
+    $("#heroAdd").setAttribute("aria-label", `Agregar ${CAT[`${it.id}-${sz}`].name} al pedido`);
+  }
+  $("#heroSz").addEventListener("click", (e) => { const b = e.target.closest("[data-hsz]"); if (!b || b.disabled) return; heroSize = b.dataset.hsz; renderHeroSize(); });
   function restart() { clearInterval(timer); if (!reduced && !paused) timer = setInterval(() => { if (!document.hidden && hero.getBoundingClientRect().bottom > 0) go(cur + 1); }, 5200); }
   $("#prevSlide").addEventListener("click", () => { go(cur - 1); restart(); });
   $("#nextSlide").addEventListener("click", () => { go(cur + 1); restart(); });
@@ -195,13 +206,14 @@
 
   /* ================= menu ================= */
   let size = "s";
+  const cardSize = {};   // per-card Simple/Doble; the section switch resets them all
   const items = B.menu[0].items;
   $("#mnCount").textContent = items.length;
   function renderMenu() {
     const grid = $("#menuGrid");
     const combos = {}; $$(".card", grid).forEach((c) => { combos[c.dataset.id] = $("input", c) && $("input", c).checked; });
     grid.innerHTML = items.map((it) => {
-      const sz = it[size] == null ? "s" : size;
+      const want = cardSize[it.id] || size, sz = it[want] == null ? "s" : want;
       const price = it[sz];
       const id = `${it.id}-${sz}${combos[it.id] ? "-combo" : ""}`;
       const tag = it.star ? `<span class="card__tag">★ La más pedida</span>` : it.kids ? `<span class="card__tag card__tag--kids">Kids · solo Simple</span>` : "";
@@ -213,6 +225,8 @@
         <h3>${esc(it.name)}</h3>
         <span class="card__tl">${esc(it.tagline || "")}</span>
         <p>${esc(it.desc)}</p>
+        ${it.d == null ? `<span class="card__sz card__sz--one">Solo Simple</span>` : `<span class="card__sz" role="radiogroup" aria-label="Tamaño de ${esc(it.name)}">
+          <button type="button" role="radio" aria-checked="${sz === "s"}" data-csz="s" data-cid="${it.id}">Simple</button><button type="button" role="radio" aria-checked="${sz === "d"}" data-csz="d" data-cid="${it.id}">Doble +${it.d - it.s}</button></span>`}
         <label class="card__combo"><input type="checkbox" ${combos[it.id] ? "checked" : ""}> <span>Combo +Bs 20</span></label>
         <div class="card__f"><span class="price"><small>Bs</small>${price + (combos[it.id] ? B.comboUpgrade.price : 0)}</span>
           <button class="plus" data-add="${id}" aria-label="Agregar ${esc(CAT[id].name)}">+</button></div>
@@ -220,8 +234,9 @@
     }).join("");
     $$(".card__combo input", grid).forEach((inp) => inp.addEventListener("change", renderMenu));
   }
+  $("#menuGrid").addEventListener("click", (e) => { const b = e.target.closest("[data-csz]"); if (!b) return; cardSize[b.dataset.cid] = b.dataset.csz; renderMenu(); const f = $(`.card[data-id="${b.dataset.cid}"] [data-csz="${b.dataset.csz}"]`); if (f) f.focus(); });
   $$("#sizeSeg button").forEach((b) => b.addEventListener("click", () => {
-    size = b.dataset.size; $$("#sizeSeg button").forEach((x) => x.setAttribute("aria-checked", x === b)); renderMenu();
+    size = b.dataset.size; Object.keys(cardSize).forEach((k) => delete cardSize[k]); $$("#sizeSeg button").forEach((x) => x.setAttribute("aria-checked", x === b)); renderMenu();
   }));
   renderMenu();
   const row = (d) => `<li><button type="button" data-add="${d.id}" aria-label="Agregar ${esc(d.name)}, Bs ${d.price}"><span class="nm">${esc(d.name)}</span><span class="pr">Bs ${d.price}</span><span class="add" aria-hidden="true">+</span></button></li>`;
@@ -261,8 +276,16 @@
   function lineHTML(k, q, compact) {
     const it = CAT[k], im = imgOf(it);
     return `<div class="line">${im ? `<img src="${im}" alt="" width="64" height="48">` : `<span class="ph">${esc(it.name[0])}</span>`}
-      <div><b>${esc(it.name)}</b><small>${money(it.price)} c/u${drinksOf(k) ? ` · ${esc(drinksOf(k))}` : ""}</small></div>
+      <div><b>${esc(it.name)}</b><small>${money(it.price)} c/u${drinksOf(k) ? ` · ${esc(drinksOf(k))}` : ""}</small>${dblKey(k) ? `<button type="button" class="line__up" data-dbl="${k}">Hacela doble +${money(CAT[dblKey(k)].price - it.price)}</button>` : ""}</div>
       <div class="qty"><button type="button" data-dec="${k}" aria-label="Quitar uno">−</button><span>${q}</span><button type="button" data-inc="${k}" aria-label="Agregar uno">+</button></div></div>`;
+  }
+  // The Doble version of a Simple line (cheese-bacon-s → cheese-bacon-d, also for combos), if it exists.
+  function dblKey(k) { const d = k.replace(/-s(-combo)?$/, "-d$1"); return d !== k && CAT[d] ? d : null; }
+  function makeDouble(k) {
+    const d = dblKey(k); if (!d || !cart[k]) return;
+    const n = Object.assign({}, cart); n[k]--; n[d] = (n[d] || 0) + 1;
+    if (comboDrinks[k] && comboDrinks[k].length) { const dr = comboDrinks[k].pop(); comboDrinks[d] = (comboDrinks[d] || []).slice(0, cart[d] || 0).concat(dr); }
+    setCart(n, true); toast(`✓ Ahora es ${CAT[d].name}`);
   }
   function renderCart() {
     const n = cartCount(), tot = cartTotal();
@@ -277,6 +300,7 @@
   }
   document.addEventListener("click", (e) => {
     const a = e.target.closest("[data-add]"); if (a) { e.preventDefault(); add(a.dataset.add); return; }
+    const up = e.target.closest("[data-dbl]"); if (up) { makeDouble(up.dataset.dbl); return; }
     const inc = e.target.closest("[data-inc]"); if (inc) { add(inc.dataset.inc); return; }
     const dec = e.target.closest("[data-dec]"); if (dec) { const n = Object.assign({}, cart); n[dec.dataset.dec]--; setCart(n, true); return; }
     if (e.target.closest("[data-open-chat]")) { e.preventDefault(); openChat(); return; }
@@ -332,7 +356,7 @@
   function openSheet(id) {
     const it = items.find((x) => x.id === id); if (!it) return;
     const card = $(`.card[data-id="${id}"]`);
-    Object.assign(SH, { id, size: it[size] == null ? "s" : size, combo: !!(card && $("input", card).checked), x: {}, sides: {} });
+    Object.assign(SH, { id, size: it[cardSize[id] || size] == null ? "s" : cardSize[id] || size, combo: !!(card && $("input", card).checked), x: {}, sides: {} });
     shFocus = document.activeElement;
     $("#shImg").src = `/assets/img/${it.img}-sm.webp`; $("#shImg").alt = `Biguer ${it.name}`;
     $("#shT").textContent = it.name;

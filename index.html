@@ -122,7 +122,12 @@
     </div>
 
     <div class="hero__buy">
-      <p class="hero__price"><small>Bs</small><b id="heroPrice">42</b><span id="heroDouble">Doble Bs 52</span></p>
+      <div class="hero__price"><small>Bs</small><b id="heroPrice">42</b>
+        <div class="hero__sz" role="radiogroup" aria-label="Tamaño" id="heroSz">
+          <button type="button" role="radio" aria-checked="true" data-hsz="s">Simple</button>
+          <button type="button" role="radio" aria-checked="false" data-hsz="d">Doble <span id="heroDbl">+10</span></button>
+        </div>
+      </div>
       <button class="btn btn--hard btn--lg" id="heroAdd" type="button" data-add="cheese-bacon-s">Agregar al pedido</button>
     </div>
 
